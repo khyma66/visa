@@ -1,9 +1,19 @@
 {
   "source": "The Texas Tribune",
-  "retrievedAt": "2026-12-02T11:59:21.045Z",
-  "policyCheckedAt": "2026-12-02T11:59:21.045Z",
+  "retrievedAt": "2026-12-03T16:03:33.011Z",
+  "policyCheckedAt": "2026-12-03T16:03:33.011Z",
   "policyDigest": "83e8cafce5e3cba8d74297f86204f3a50ff06a6f6cd84ed93dac0bc33fc2d1d5",
   "articles": [
+    {
+      "id": "tt-255144",
+      "title": "34 seconds: How a South Padre traffic stop escalated into the first fatal ICE shooting in Trump’s second term",
+      "url": "https://www.texastribune.org/2026/12/03/texas-ice-shooting-vehicle-deaths-south-padre/",
+      "author": "Lomi Kriel, Eddie Gaspar",
+      "publishedAt": "2026-12-03T11:00:00.000Z",
+      "excerpt": "Nearly a dozen policing experts who viewed updated footage flagged glaring errors from ICE officers who escalated a traffic stop into a fatal shooting. More than two dozen ICE shootings would follow.",
+      "publisher": "The Texas Tribune",
+      "permissionUrl": "https://www.texastribune.org/republishing-guidelines/"
+    },
     {
       "id": "tt-254234",
       "title": "Feds admit in court filing that Austin man who was deported held dual citizenship",
@@ -484,24 +494,6 @@
         "credit": "Jacob Lujan/The Texas Tribune",
         "width": 1024,
         "height": 683
-      }
-    },
-    {
-      "id": "tt-241238",
-      "title": "Migrants who planted roots in Texas are being swept up in the immigration crackdown. Here are five of their stories.",
-      "url": "https://www.texastribune.org/2026/09/22/texas-ice-detained-immigrants/",
-      "author": "Uriel J. García, Alejandra Martinez, Alejandro Santos Cid and Alex Nguyen | Illustrations by Lauren Crow | Data analysis by Alex Ford , Alejandra Martinez, Alejandro Santos Cid, Alex Nguyen, Alex Ford",
-      "publishedAt": "2026-09-22T10:00:00.000Z",
-      "excerpt": "Some detained Texans were pursuing pathways to stay here legally. None had criminal convictions.",
-      "publisher": "The Texas Tribune",
-      "permissionUrl": "https://www.texastribune.org/republishing-guidelines/",
-      "photo": {
-        "id": "tt-241238-529f06cd261d9859",
-        "url": "https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/09/Detained-Migrants-Lead-final.jpg?fit=1024%2C682&ssl=1",
-        "caption": "From left: Malena Chacón Santos, Yeferson Francisco Sequera Ruiz, Dixuan Li, Octavio Daniel Cabrera Valdez, Shahrokh Rahimi.",
-        "credit": "Lauren Crow for The Texas Tribune",
-        "width": 1024,
-        "height": 682
       }
     }
   ]
