@@ -1,9 +1,27 @@
 {
   "source": "The Texas Tribune",
-  "retrievedAt": "2026-12-03T16:03:33.011Z",
-  "policyCheckedAt": "2026-12-03T16:03:33.011Z",
+  "retrievedAt": "2026-12-04T21:37:52.022Z",
+  "policyCheckedAt": "2026-12-04T21:37:52.022Z",
   "policyDigest": "83e8cafce5e3cba8d74297f86204f3a50ff06a6f6cd84ed93dac0bc33fc2d1d5",
   "articles": [
+    {
+      "id": "tt-255610",
+      "title": "Cornyn, Cruz and Abbott join with Democrats Hinojosa and Talarico to press feds for Texas border money",
+      "url": "https://www.texastribune.org/2026/12/04/texas-border-reimbursement-cornyn-cruz-abbott-hinojosa-talarico-letter/",
+      "author": "Gabby Birenbaum",
+      "publishedAt": "2026-12-04T21:31:23.000Z",
+      "excerpt": "More than a year after Congress approved the money, Texas is still waiting on $7.5 billion from Homeland Security.",
+      "publisher": "The Texas Tribune",
+      "permissionUrl": "https://www.texastribune.org/republishing-guidelines/",
+      "photo": {
+        "id": "tt-255610-3ebca88cd23c0052",
+        "url": "https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/12/0606-Eagle-Pass-River-Bank-EG-05-1.jpg?fit=1024%2C683&ssl=1",
+        "caption": "Texas Department of Public Safety airboats on the bank of the Rio Grande in Eagle Pass, seen from Piedras Negras, on June 6, 2024.",
+        "credit": "Eddie Gaspar/The Texas Tribune",
+        "width": 1024,
+        "height": 683
+      }
+    },
     {
       "id": "tt-255144",
       "title": "34 seconds: How a South Padre traffic stop escalated into the first fatal ICE shooting in Trump’s second term",
@@ -473,24 +491,6 @@
         "id": "tt-244036-7165ec9a89fcd3f0",
         "url": "https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/09/20260920-Austin-ICE-Shooting-JL-14.jpg?fit=1024%2C683&ssl=1",
         "caption": "Law enforcement agents at the scene of a shooting of Wilber Rafael Garces Perez in North Austin on Sunday.",
-        "credit": "Jacob Lujan/The Texas Tribune",
-        "width": 1024,
-        "height": 683
-      }
-    },
-    {
-      "id": "tt-243976",
-      "title": "After ICE shooting, Venezuelan man’s quick release from Austin hospital raises questions",
-      "url": "https://www.texastribune.org/2026/09/22/texas-austin-ice-shooting-medical-care/",
-      "author": "Uriel J. García, Zach Leggio, Alex Nguyen",
-      "publishedAt": "2026-09-22T23:44:56.000Z",
-      "excerpt": "Wilber Rafael Garces Perez was discharged after four hours into ICE custody and taken 135 miles to an immigration detention center.",
-      "publisher": "The Texas Tribune",
-      "permissionUrl": "https://www.texastribune.org/republishing-guidelines/",
-      "photo": {
-        "id": "tt-243976-2db0d40c29114a45",
-        "url": "https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/09/20260922-ICE-PRESSER-009.jpg?fit=1024%2C683&ssl=1",
-        "caption": "A video of Wilber Rafael Garces Perez after he was shot by an ICE officer is shown during a news conference conducted by Austin Mayor Kirk Watson and Austin PD Chief Lisa Davis on Sept. 22, 2026, regarding the Sept. 20 shooting.",
         "credit": "Jacob Lujan/The Texas Tribune",
         "width": 1024,
         "height": 683
