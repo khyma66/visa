@@ -1,9 +1,37 @@
 {
   "source": "The Texas Tribune",
-  "retrievedAt": "2026-12-04T21:37:52.022Z",
-  "policyCheckedAt": "2026-12-04T21:37:52.022Z",
+  "retrievedAt": "2026-12-05T21:29:02.192Z",
+  "policyCheckedAt": "2026-12-05T21:29:02.192Z",
   "policyDigest": "83e8cafce5e3cba8d74297f86204f3a50ff06a6f6cd84ed93dac0bc33fc2d1d5",
   "articles": [
+    {
+      "id": "tt-255758",
+      "title": "Man shot by ICE officers in San Antonio in critical condition",
+      "url": "https://www.texastribune.org/2026/12/05/san-antonio-ice-shooting-condition/",
+      "author": "Colleen DeGuzman",
+      "publishedAt": "2026-12-05T18:53:44.000Z",
+      "excerpt": "José Marcos Izaguirre, a 48-year-old Honduran man, was shot in the torso after a foot pursuit by two U.S. Immigration and Customs Enforcement officers on Friday. He’s been in the country for 20 years.",
+      "publisher": "The Texas Tribune",
+      "permissionUrl": "https://www.texastribune.org/republishing-guidelines/"
+    },
+    {
+      "id": "tt-255644",
+      "title": "Man shot in San Antonio after pursuit by ICE officers",
+      "url": "https://www.texastribune.org/2026/12/04/san-antonio-ice-immigration-shooting/",
+      "author": "Colleen DeGuzman, Ayden Runnels",
+      "publishedAt": "2026-12-04T22:00:44.000Z",
+      "excerpt": "The man was shot in the torso and taken to the hospital in critical condition for surgery, the city’s police chief said.",
+      "publisher": "The Texas Tribune",
+      "permissionUrl": "https://www.texastribune.org/republishing-guidelines/",
+      "photo": {
+        "id": "tt-255644-b9576e056536f799",
+        "url": "https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/09/0401-ICE-Raid-Minor-EG-35-1.jpg?fit=1024%2C682&ssl=1",
+        "caption": "A U.S. Immigration and Customs Enforcement (ICE) agent’s badge in front of the J.J. Pickle Federal Building in downtown Austin, Texas, on April 1, 2025.",
+        "credit": "Eddie Gaspar/The Texas Tribune",
+        "width": 1024,
+        "height": 682
+      }
+    },
     {
       "id": "tt-255610",
       "title": "Cornyn, Cruz and Abbott join with Democrats Hinojosa and Talarico to press feds for Texas border money",
@@ -456,42 +484,6 @@
         "url": "https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/09/20260925-Sister-Norma-Peminte-TTF26-EH-05.jpg?fit=1024%2C683&ssl=1",
         "caption": "Sister Norma Pimentel, executive director of Catholic Charities of the Rio Grande Valley, speaks during a one-on-one conversation with Niala Boodhoo, journalist and podcast host of “Oh God Now What,” at The Texas Tribune Festival on Sept. 25, 2026.",
         "credit": "Eli Hartman for The Texas Tribune",
-        "width": 1024,
-        "height": 683
-      }
-    },
-    {
-      "id": "tt-244138",
-      "title": "ICE shootings prompt different reactions from longtime Democrats leading Austin, Houston",
-      "url": "https://www.texastribune.org/2026/09/23/texas-ice-shooting-mayor-whitmire-watson/",
-      "author": "Colleen DeGuzman",
-      "publishedAt": "2026-09-23T22:40:31.000Z",
-      "excerpt": "Mayor Kirk Watson ordered Austin police to investigate, saying he didn’t trust the feds. Mayor John Whitmire initially said Houston lacked jurisdiction.",
-      "publisher": "The Texas Tribune",
-      "permissionUrl": "https://www.texastribune.org/republishing-guidelines/",
-      "photo": {
-        "id": "tt-244138-80a2f255e908f2b7",
-        "url": "https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/09/Kirk-Watson-and-John-Whitmire-1.jpg?fit=1024%2C683&ssl=1",
-        "caption": "From left: Austin Mayor Kirk Watson and Houston Mayor John Whitmire.",
-        "credit": "Joel Angel Juarez and Jon Shapley for The Texas Tribune",
-        "width": 1024,
-        "height": 683
-      }
-    },
-    {
-      "id": "tt-244036",
-      "title": "Venezuelan man shot by ICE officer needs surgery to remove the bullet, U.S. Rep. Greg Casar says",
-      "url": "https://www.texastribune.org/2026/09/23/texas-austin-shooting-ice-officer-no-body-cam-reports/",
-      "author": "Zach Leggio, Alex Nguyen",
-      "publishedAt": "2026-09-23T17:35:49.000Z",
-      "excerpt": "The man was shot by a recent ICE recruit who was not wearing a body camera, according to news reports.",
-      "publisher": "The Texas Tribune",
-      "permissionUrl": "https://www.texastribune.org/republishing-guidelines/",
-      "photo": {
-        "id": "tt-244036-7165ec9a89fcd3f0",
-        "url": "https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/09/20260920-Austin-ICE-Shooting-JL-14.jpg?fit=1024%2C683&ssl=1",
-        "caption": "Law enforcement agents at the scene of a shooting of Wilber Rafael Garces Perez in North Austin on Sunday.",
-        "credit": "Jacob Lujan/The Texas Tribune",
         "width": 1024,
         "height": 683
       }
