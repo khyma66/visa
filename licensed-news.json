@@ -1,12 +1,40 @@
 {
   "source": "The Texas Tribune",
-  "retrievedAt": "2026-12-06T21:29:22.850Z",
-  "policyCheckedAt": "2026-12-06T21:29:22.850Z",
+  "retrievedAt": "2026-12-08T03:09:59.546Z",
+  "policyCheckedAt": "2026-12-08T03:09:59.546Z",
   "policyDigest": "83e8cafce5e3cba8d74297f86204f3a50ff06a6f6cd84ed93dac0bc33fc2d1d5",
   "articles": [
     {
+      "id": "tt-255902",
+      "title": "Bexar County district attorney investigating ICE shooting of Honduran immigrant in San Antonio",
+      "url": "https://www.texastribune.org/2026/12/07/ice-shooting-san-antonio-investigation-texas-bexar/",
+      "author": "Uriel J. García",
+      "publishedAt": "2026-12-07T19:43:21.000Z",
+      "excerpt": "Joe Gonzales said his office will assess whether the shooting that injured a 48-year-old Honduran immigrant was justified.",
+      "publisher": "The Texas Tribune",
+      "permissionUrl": "https://www.texastribune.org/republishing-guidelines/"
+    },
+    {
+      "id": "tt-255837",
+      "title": "San Antonio ICE shooting raises questions about proper use of force",
+      "url": "https://www.texastribune.org/2026/12/06/san-antonio-ice-shooting-use-of-force-policy/",
+      "author": "Alex Nguyen",
+      "publishedAt": "2026-12-07T00:26:53.000Z",
+      "excerpt": "Witnesses said the man was shot while running away from ICE officers. ICE’s policy allows use of deadly force only in cases of imminent danger.",
+      "publisher": "The Texas Tribune",
+      "permissionUrl": "https://www.texastribune.org/republishing-guidelines/",
+      "photo": {
+        "id": "tt-255837-4f04399405ec26b4",
+        "url": "https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/12/20261205-ICE-Shooting-San-Antonio-BB-02.jpg?fit=1024%2C683&ssl=1",
+        "caption": "Community members rally to protest ICE in downtown San Antonio on Dec. 5, 2026, the day after José Marcos Izaguirre was shot by a federal immigration agent.",
+        "credit": "Brenda Bazán for The Texas Tribune",
+        "width": 1024,
+        "height": 683
+      }
+    },
+    {
       "id": "tt-255758",
-      "title": "Man shot by ICE officers in San Antonio in critical condition",
+      "title": "Man shot by ICE officer in San Antonio upgraded to serious condition",
       "url": "https://www.texastribune.org/2026/12/05/san-antonio-ice-shooting-condition/",
       "author": "Colleen DeGuzman, Alex Nguyen",
       "publishedAt": "2026-12-05T18:53:44.000Z",
@@ -456,34 +484,6 @@
         "url": "https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/09/20260829-LUPE-Cumbre-GVC-36.jpg?fit=1024%2C683&ssl=1",
         "caption": "U.S. Rep. Henry Cuéllar, D-Laredo, second from left, takes a photo with people during the LUPE Votes five year anniversary celebration at the Pharr Development and Research Center in Pharr on Aug. 29, 2026.",
         "credit": "Gabriel V. Cárdenas for The Texas Tribune",
-        "width": 1024,
-        "height": 683
-      }
-    },
-    {
-      "id": "tt-244130",
-      "title": "Watch: Joaquin Castro, Sigrid Gonzalez and Rochelle Garza discuss Texas’ ICE detention centers",
-      "url": "https://www.texastribune.org/2026/09/26/texas-ice-detention-centers-joaquin-castro-tribfest-2026/",
-      "author": "Texas Tribune Events Staff",
-      "publishedAt": "2026-09-26T19:05:00.000Z",
-      "excerpt": "People who have been inside Texas’ ICE detention centers describe what’s happening, who's being held and what it means for communities, families and the rule of law at 2:15 p.m. Saturday.",
-      "publisher": "The Texas Tribune",
-      "permissionUrl": "https://www.texastribune.org/republishing-guidelines/"
-    },
-    {
-      "id": "tt-244454",
-      "title": "Catholic Charities leader says feds have lifted a ban on funding for the nonprofit",
-      "url": "https://www.texastribune.org/2026/09/25/catholic-charities-rio-grande-valley-sister-norma-pimentel-ban-lifted/",
-      "author": "Uriel J. García",
-      "publishedAt": "2026-09-25T19:55:44.000Z",
-      "excerpt": "Sister Norma Pimentel told a Texas Tribune Festival audience that the Rio Grande nonprofit met with government officials to clear up accusations of “major grant violations.”",
-      "publisher": "The Texas Tribune",
-      "permissionUrl": "https://www.texastribune.org/republishing-guidelines/",
-      "photo": {
-        "id": "tt-244454-fafb8fb624dd9ef6",
-        "url": "https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/09/20260925-Sister-Norma-Peminte-TTF26-EH-05.jpg?fit=1024%2C683&ssl=1",
-        "caption": "Sister Norma Pimentel, executive director of Catholic Charities of the Rio Grande Valley, speaks during a one-on-one conversation with Niala Boodhoo, journalist and podcast host of “Oh God Now What,” at The Texas Tribune Festival on Sept. 25, 2026.",
-        "credit": "Eli Hartman for The Texas Tribune",
         "width": 1024,
         "height": 683
       }
