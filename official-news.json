@@ -1,7 +1,29 @@
 {
   "source": "Federal Register",
-  "retrievedAt": "2026-12-06T21:24:30.221Z",
+  "retrievedAt": "2026-12-08T03:04:19.263Z",
   "articles": [
+    {
+      "id": "2026-24768",
+      "title": "Update to Notification of Travel Authorization Validity Period Changes Under the Visa Waiver Program",
+      "url": "https://www.federalregister.gov/documents/2026/12/07/2026-24768/update-to-notification-of-travel-authorization-validity-period-changes-under-the-visa-waiver-program",
+      "publishedOn": "2026-12-07",
+      "type": "Rule",
+      "agencies": [
+        "Homeland Security Department"
+      ],
+      "summary": "This rule updates the DHS practice for notifying the public of changes to travel authorization validity periods for travelers with approved travel authorization under the Visa Waiver Program (VWP)'s Electronic System for Travel Authorization (ESTA), which is administered by U.S. Customs and Border Protection (CBP). It provides that notice of any change to ESTA validity periods will be posted on the DHS VWP website. This change will allow DHS to announce updates more efficiently and expeditiously by removing the requirement to publish the change in the Federal Register and moving publication of changes from the CBP ESTA website to the DHS VWP website."
+    },
+    {
+      "id": "2026-24739",
+      "title": "60-Day Notice of Proposed Information Collection: DS-5544, “Report Visa Fraud” Form",
+      "url": "https://www.federalregister.gov/documents/2026/12/07/2026-24739/60-day-notice-of-proposed-information-collection-ds-5544-report-visa-fraud-form",
+      "publishedOn": "2026-12-07",
+      "type": "Notice",
+      "agencies": [
+        "State Department"
+      ],
+      "summary": "The Department of State is seeking Office of Management and Budget (OMB) approval for the information collection described below. In accordance with the Paperwork Reduction Act of 1995, we are requesting comments on this collection from all interested individuals and organizations. The purpose of this notice is to allow 60 days for public comment preceding submission of the collection to OMB."
+    },
     {
       "id": "2026-24450",
       "title": "Agency Information Collection Activities; Extension, Without Change, of a Currently Approved Collection: Request for Premium Processing Service",
@@ -257,29 +279,6 @@
         "U.S. Customs and Border Protection"
       ],
       "summary": "The Department of Homeland Security (DHS) is announcing Fiscal Year (FY) 2027 inflation adjustments to certain immigration-related fees required by the One Big Beautiful Bill Act (HR-1). HR-1 requires that DHS annually adjust certain immigration-related fees for inflation. This notice sets the inflation-adjusted FY 2027 fee amounts for the following immigration fees required by HR-1: the fee for parole of an alien into the United States, the Electronic System for Travel Authorization (ESTA) fees, and the fee for enrollment in the Electronic Visa Update System (EVUS). In accordance with the inflation adjustment rounding requirement in HR-1, the existing fee for Form I-94 Arrival/ Departure Record applications will not change for FY 2027."
-    },
-    {
-      "id": "2026-20016",
-      "title": "U.S. Citizenship and Immigration Services Employment-Based Immigrant Visa, Fifth Preference (EB-5) Fee Rule",
-      "url": "https://www.federalregister.gov/documents/2026/09/30/2026-20016/us-citizenship-and-immigration-services-employment-based-immigrant-visa-fifth-preference-eb-5-fee",
-      "publishedOn": "2026-09-30",
-      "type": "Rule",
-      "agencies": [
-        "Homeland Security Department"
-      ],
-      "summary": "This final rule adjusts the Employment-Based Immigration, Fifth Preference (EB-5) immigration benefit request fees charged by U.S. Citizenship and Immigration Services (USCIS). It also codifies provisions of the EB-5 Reform and Integrity Act of 2022, implements new statutory requirements, and addresses public comments received on the proposed fee rule published on October 23, 2025."
-    },
-    {
-      "id": "2026-19853",
-      "title": "Agency Information Collection Activities: Extension of a Currently Approved Collection; Designation of Attorney in Fact/Revocation of Attorney in Fact",
-      "url": "https://www.federalregister.gov/documents/2026/09/29/2026-19853/agency-information-collection-activities-extension-of-a-currently-approved-collection-designation-of",
-      "publishedOn": "2026-09-29",
-      "type": "Notice",
-      "agencies": [
-        "Homeland Security Department",
-        "U.S. Immigration and Customs Enforcement"
-      ],
-      "summary": "In accordance with the Paperwork Reduction Act (PRA) of 1995 the Department of Homeland Security (DHS), U.S. Immigration and Customs Enforcement (ICE) will submit the following Information Collection Request (ICR) to the Office of Management and Budget (OMB) for review and clearance. This information collection was previously published in the Federal Register on December 15, 2025, allowing for a 60-day comment period. ICE received no comments. In the 60-day notice, the burden hours on the public were stated incorrectly. Those have now been changed to the correct values. Other information is available on www.reginfo.gov/public/do/PRAMain. The purpose of this notice is to allow an additional 30 days for public comments."
     }
   ]
 }
