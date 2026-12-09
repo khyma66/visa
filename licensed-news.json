@@ -1,9 +1,37 @@
 {
   "source": "The Texas Tribune",
-  "retrievedAt": "2026-12-08T03:09:59.546Z",
-  "policyCheckedAt": "2026-12-08T03:09:59.546Z",
+  "retrievedAt": "2026-12-09T00:18:04.069Z",
+  "policyCheckedAt": "2026-12-09T00:18:04.069Z",
   "policyDigest": "83e8cafce5e3cba8d74297f86204f3a50ff06a6f6cd84ed93dac0bc33fc2d1d5",
   "articles": [
+    {
+      "id": "tt-256128",
+      "title": "Texas Gov.-elect Hinojosa condemns “reckless, dangerous and violent” ICE raids",
+      "url": "https://www.texastribune.org/2026/12/08/texas-gina-hinojosa-san-antonio-ice-shooting/",
+      "author": "Ayden Runnels, Uriel J. García",
+      "publishedAt": "2026-12-08T23:59:57.000Z",
+      "excerpt": "Hinojosa said her office will roll out specific policy goals to “keep Texans safe when it comes to these ICE raids.”",
+      "publisher": "The Texas Tribune",
+      "permissionUrl": "https://www.texastribune.org/republishing-guidelines/",
+      "photo": {
+        "id": "tt-256128-6a4e63ac05cad5a2",
+        "url": "https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/12/Gina-Hinojosa-San-Antonio-presser-1.jpg?fit=1024%2C683&ssl=1",
+        "caption": "Gov.-elect Gina Hinojosa speaks at a news conference with local elected officials as San Antonio Mayor Gina Ortiz looks on at the Emergency Operations Center in San Antonio on Dec. 8, 2026. Hinojosa also answered questions about last week's shooting by an ICE officer in San Antonio.",
+        "credit": "Brenda Bazán for The Texas Tribune",
+        "width": 1024,
+        "height": 683
+      }
+    },
+    {
+      "id": "tt-256063",
+      "title": "Honduran man shot by ICE agent in San Antonio has regained consciousness, lawyer says",
+      "url": "https://www.texastribune.org/2026/12/08/ice-shooting-san-antonio-jose-izaguirre-medical-condition/",
+      "author": "Uriel J. García",
+      "publishedAt": "2026-12-08T19:02:45.000Z",
+      "excerpt": "José Marcos Izaguirre cannot yet recount what happened in the shooting, his attorney says.",
+      "publisher": "The Texas Tribune",
+      "permissionUrl": "https://www.texastribune.org/republishing-guidelines/"
+    },
     {
       "id": "tt-255902",
       "title": "Bexar County district attorney investigating ICE shooting of Honduran immigrant in San Antonio",
@@ -456,34 +484,6 @@
         "url": "https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/09/20260920-ICE-SHOOTING-JL-54.jpg?fit=1024%2C683&ssl=1",
         "caption": "Immigration and Customs Enforcement agents at the scene where Wilber Rafael Garces Perez, a Venezuelan man, was shot and injured in Austin on Sept. 20, 2026.",
         "credit": "Jacob Lujan/The Texas Tribune",
-        "width": 1024,
-        "height": 683
-      }
-    },
-    {
-      "id": "tt-244636",
-      "title": "ICE agent who shot Lorenzo Salgado Araujo in Houston identified",
-      "url": "https://www.texastribune.org/2026/09/28/houston-ice-lorenzo-salgado-araujo-shooter-identified/",
-      "author": "Lomi Kriel, Eddie Gaspar",
-      "publishedAt": "2026-09-28T21:27:39.000Z",
-      "excerpt": "The federal government has withheld his identification, even as major state and local law enforcement agencies across the country typically identify officers involved in shootings on the job soon after the incident.",
-      "publisher": "The Texas Tribune",
-      "permissionUrl": "https://www.texastribune.org/republishing-guidelines/"
-    },
-    {
-      "id": "tt-244425",
-      "title": "Cuellar and progressives form tenuous alliance amid Trump’s immigration crackdown",
-      "url": "https://www.texastribune.org/2026/09/28/cuellar-south-texas-democrat-endorsement/",
-      "author": "Berenice Garcia",
-      "publishedAt": "2026-09-28T10:00:00.000Z",
-      "excerpt": "U.S. Rep. Henry Cuellar is known as one of the most conservative Democrats in Congress who often diverges from the party on issues like immigration, abortion and gun rights.",
-      "publisher": "The Texas Tribune",
-      "permissionUrl": "https://www.texastribune.org/republishing-guidelines/",
-      "photo": {
-        "id": "tt-244425-7bae5af1c1e327de",
-        "url": "https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/09/20260829-LUPE-Cumbre-GVC-36.jpg?fit=1024%2C683&ssl=1",
-        "caption": "U.S. Rep. Henry Cuéllar, D-Laredo, second from left, takes a photo with people during the LUPE Votes five year anniversary celebration at the Pharr Development and Research Center in Pharr on Aug. 29, 2026.",
-        "credit": "Gabriel V. Cárdenas for The Texas Tribune",
         "width": 1024,
         "height": 683
       }
