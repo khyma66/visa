@@ -1,7 +1,30 @@
 {
   "source": "Federal Register",
-  "retrievedAt": "2026-12-08T03:04:19.263Z",
+  "retrievedAt": "2026-12-09T00:13:07.394Z",
   "articles": [
+    {
+      "id": "2026-24865",
+      "title": "Agency Information Collection Activities; Proposed Collection eComments Requested; Revision and Extension of a Previously Approved Collection; Title-Notice of Entry of Appearance as Attorney or Representative Before the Board of Immigration Appeals",
+      "url": "https://www.federalregister.gov/documents/2026/12/08/2026-24865/agency-information-collection-activities-proposed-collection-ecomments-requested-revision-and",
+      "publishedOn": "2026-12-08",
+      "type": "Notice",
+      "agencies": [
+        "Justice Department"
+      ],
+      "summary": "The Executive Office for Immigration Review (EOIR), Department of Justice (DOJ), will be submitting the following information collection request to the Office of Management and Budget (OMB) for review and approval in accordance with the Paperwork Reduction Act of 1995."
+    },
+    {
+      "id": "2026-24860",
+      "title": "Agency Information Collection Activities; Extension, Without Change, of a Currently Approved Collection: Record of Abandonment of Lawful Permanent Resident Status",
+      "url": "https://www.federalregister.gov/documents/2026/12/08/2026-24860/agency-information-collection-activities-extension-without-change-of-a-currently-approved-collection",
+      "publishedOn": "2026-12-08",
+      "type": "Notice",
+      "agencies": [
+        "Homeland Security Department",
+        "U.S. Citizenship and Immigration Services"
+      ],
+      "summary": "The Department of Homeland Security (DHS), U.S. Citizenship and Immigration Services (USCIS) invites the general public and other Federal agencies to comment upon this proposed extension of a currently approved collection of information. In accordance with the Paperwork Reduction Act (PRA) of 1995, the information collection notice is published in the Federal Register to obtain comments regarding the nature of the information collection, the categories of respondents, the estimated burden (i.e., the time, effort, and resources used by the respondents to respond), the estimated cost to the respondent, and the actual information collection instruments."
+    },
     {
       "id": "2026-24768",
       "title": "Update to Notification of Travel Authorization Validity Period Changes Under the Visa Waiver Program",
@@ -255,30 +278,6 @@
         "Homeland Security Department"
       ],
       "summary": "U.S. Citizenship and Immigration Services (USCIS), a component of the Department of Homeland Security (DHS), is announcing inflationary adjustments to immigration-related fees administered by USCIS under the One Big Beautiful Bill Act (H.R. 1) for Fiscal Year (FY) 2027. H.R. 1 mandates that USCIS adjust the H.R. 1 fees annually. This notice outlines the adjusted fees and their effective date."
-    },
-    {
-      "id": "2026-20186",
-      "title": "Certain DHS Immigration-Related Fees Required by HR-1: Fiscal Year 2027 Adjustments for Inflation",
-      "url": "https://www.federalregister.gov/documents/2026/10/01/2026-20186/certain-dhs-immigration-related-fees-required-by-hr-1-fiscal-year-2027-adjustments-for-inflation",
-      "publishedOn": "2026-10-01",
-      "type": "Notice",
-      "agencies": [
-        "Homeland Security Department",
-        "U.S. Immigration and Customs Enforcement"
-      ],
-      "summary": "The Department of Homeland Security (DHS) is announcing Fiscal Year (FY) 2027 inflationary adjustments for two of the immigration enforcement-related fees established by the One Big Beautiful Bill Act (HR-1). HR-1 requires that DHS annually adjust certain immigration enforcement-related fees for inflation. The adjusted fee amounts for FY 2027 for aliens ordered removed in absentia who are subsequently arrested and inadmissible aliens apprehended between ports of entry are $5,300. On October 16, 2026, DHS will begin assessing and collecting these new amounts."
-    },
-    {
-      "id": "2026-20185",
-      "title": "Certain DHS Immigration-Related Fees Required by HR-1: Fiscal Year 2027 Adjustments for Inflation",
-      "url": "https://www.federalregister.gov/documents/2026/10/01/2026-20185/certain-dhs-immigration-related-fees-required-by-hr-1-fiscal-year-2027-adjustments-for-inflation",
-      "publishedOn": "2026-10-01",
-      "type": "Notice",
-      "agencies": [
-        "Homeland Security Department",
-        "U.S. Customs and Border Protection"
-      ],
-      "summary": "The Department of Homeland Security (DHS) is announcing Fiscal Year (FY) 2027 inflation adjustments to certain immigration-related fees required by the One Big Beautiful Bill Act (HR-1). HR-1 requires that DHS annually adjust certain immigration-related fees for inflation. This notice sets the inflation-adjusted FY 2027 fee amounts for the following immigration fees required by HR-1: the fee for parole of an alien into the United States, the Electronic System for Travel Authorization (ESTA) fees, and the fee for enrollment in the Electronic Visa Update System (EVUS). In accordance with the inflation adjustment rounding requirement in HR-1, the existing fee for Form I-94 Arrival/ Departure Record applications will not change for FY 2027."
     }
   ]
 }
