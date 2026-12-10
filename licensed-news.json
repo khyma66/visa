@@ -1,9 +1,73 @@
 {
   "source": "The Texas Tribune",
-  "retrievedAt": "2026-12-09T00:18:04.069Z",
-  "policyCheckedAt": "2026-12-09T00:18:04.069Z",
+  "retrievedAt": "2026-12-10T04:31:43.143Z",
+  "policyCheckedAt": "2026-12-10T04:31:43.143Z",
   "policyDigest": "83e8cafce5e3cba8d74297f86204f3a50ff06a6f6cd84ed93dac0bc33fc2d1d5",
   "articles": [
+    {
+      "id": "tt-256450",
+      "title": "Congress passes Cornyn-Pfluger bill to expand Big Bend National Park",
+      "url": "https://www.texastribune.org/2026/12/09/texas-big-bend-national-park-expansion-border-land-cornyn/",
+      "author": "Gabby Birenbaum",
+      "publishedAt": "2026-12-10T01:32:34.000Z",
+      "excerpt": "The bill would let the National Park Service add about 6,100 acres along Terlingua Creek, the largest share donated by a West Texas ranching family. It now heads to President Donald Trump.",
+      "publisher": "The Texas Tribune",
+      "permissionUrl": "https://www.texastribune.org/republishing-guidelines/",
+      "photo": {
+        "id": "tt-256450-e2cbce7152ffb016",
+        "url": "https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/12/20260812-Big-Bend-NP-Wall-Protest-SV-01.jpg?fit=1024%2C683&ssl=1",
+        "caption": "A laydown yard stores bulldozers and other equipment for border wall construction north of Terlingua on Aug. 12, 2026.",
+        "credit": "Sarah M. Vasquez for The Texas Tribune",
+        "width": 1024,
+        "height": 683
+      }
+    },
+    {
+      "id": "tt-256367",
+      "title": "After ICE shot her husband in San Antonio, she spent days trying to find out if he was alive",
+      "url": "https://www.texastribune.org/2026/12/09/san-antonio-texas-ice-shooting-family-details/",
+      "author": "Uriel J. García",
+      "publishedAt": "2026-12-09T20:22:49.000Z",
+      "excerpt": "José Marcos Izaguirre’s wife described watching a social media video showing her husband bleeding in a parking lot and then struggling to reach him in the hospital.",
+      "publisher": "The Texas Tribune",
+      "permissionUrl": "https://www.texastribune.org/republishing-guidelines/",
+      "photo": {
+        "id": "tt-256367-da6effdcac4fdcd8",
+        "url": "https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/12/ICE-Shooting-strip-mall-10.jpg?fit=1024%2C683&ssl=1",
+        "caption": "The kickboxing gym at the strip mall where José Marcos Izaguirre, a 44-year-old Honduran man, was shot by a federal immigration officer in north San Antonio.",
+        "credit": "Brenda Bazán for The Texas Tribune",
+        "width": 1024,
+        "height": 683
+      }
+    },
+    {
+      "id": "tt-256283",
+      "title": "With a month in office left, Texas AG Paxton asks a federal judge to end DACA nationwide",
+      "url": "https://www.texastribune.org/2026/12/09/daca-challenge-texas-paxton-immigration/",
+      "author": "Sneha Dey, Uriel J. García",
+      "publishedAt": "2026-12-09T17:46:40.000Z",
+      "excerpt": "Outgoing attorney general Ken Paxton, a Republican, has dropped many high-profile legal cases ahead of Democrat Nathan Johnson taking the office in January.",
+      "publisher": "The Texas Tribune",
+      "permissionUrl": "https://www.texastribune.org/republishing-guidelines/",
+      "photo": {
+        "id": "tt-256283-4154eb7c404af207",
+        "url": "https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/12/20261103-Election-Night-Watch-Party-Paxton-ST-10.jpg?fit=1024%2C683&ssl=1",
+        "caption": "Texas Attorney General Ken Paxton makes his concession speech after losing the U.S. Senate contest to James Talarico, at his election night watch party in Dallas on Nov. 3, 2026.",
+        "credit": "Shelby Tauber for The Texas Tribune",
+        "width": 1024,
+        "height": 683
+      }
+    },
+    {
+      "id": "tt-256180",
+      "title": "DHS secretary says entire border security reimbursement “isn’t guaranteed to Texas”",
+      "url": "https://www.texastribune.org/2026/12/08/texas-operation-lone-star-reimbursement-markwayne-mullin/",
+      "author": "Alejandro Serrano, Gabby Birenbaum",
+      "publishedAt": "2026-12-09T01:48:48.000Z",
+      "excerpt": "Markwayne Mullin made the remarks months after Trump officials informed the state it would receive all of the money it sought for such costs during the Biden administration.",
+      "publisher": "The Texas Tribune",
+      "permissionUrl": "https://www.texastribune.org/republishing-guidelines/"
+    },
     {
       "id": "tt-256128",
       "title": "Texas Gov.-elect Hinojosa condemns “reckless, dangerous and violent” ICE raids",
@@ -38,7 +102,7 @@
       "url": "https://www.texastribune.org/2026/12/07/ice-shooting-san-antonio-investigation-texas-bexar/",
       "author": "Uriel J. García",
       "publishedAt": "2026-12-07T19:43:21.000Z",
-      "excerpt": "Joe Gonzales said his office will assess whether the shooting that injured a 48-year-old Honduran immigrant was justified.",
+      "excerpt": "Joe Gonzales said his office will assess whether the shooting that injured a 44-year-old Honduran immigrant was justified.",
       "publisher": "The Texas Tribune",
       "permissionUrl": "https://www.texastribune.org/republishing-guidelines/"
     },
@@ -66,7 +130,7 @@
       "url": "https://www.texastribune.org/2026/12/05/san-antonio-ice-shooting-condition/",
       "author": "Colleen DeGuzman, Alex Nguyen",
       "publishedAt": "2026-12-05T18:53:44.000Z",
-      "excerpt": "José Marcos Izaguirre, a 48-year-old Honduran man, was shot in the torso after a foot pursuit by two U.S. Immigration and Customs Enforcement officers on Friday. He’s been in the country for 20 years.",
+      "excerpt": "José Marcos Izaguirre, a 44-year-old Honduran man, was shot in the torso after a foot pursuit by two U.S. Immigration and Customs Enforcement officers on Friday. He’s been in the country for 20 years.",
       "publisher": "The Texas Tribune",
       "permissionUrl": "https://www.texastribune.org/republishing-guidelines/"
     },
@@ -412,78 +476,6 @@
         "url": "https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/10/20261002-Castro-Migrants-and-Detention-Hearing-CL-37.jpg?fit=1024%2C683&ssl=1",
         "caption": "A sign reading “ICE Out of SATX” is seen at a field hearing with elected officials hearing testimony about a proposed ICE facility and immigration enforcement efforts by the federal government, in San Antonio on Oct. 2, 2026.",
         "credit": "Christopher Lee for The Texas Tribune",
-        "width": 1024,
-        "height": 683
-      }
-    },
-    {
-      "id": "tt-245163",
-      "title": "Judge halts border barrier construction in Big Bend",
-      "url": "https://www.texastribune.org/2026/10/02/texas-big-bend-border-wall-court-ruling-injunction/",
-      "author": "Sam Karas, Big Bend Sentinel",
-      "publishedAt": "2026-10-02T20:40:06.000Z",
-      "excerpt": "U.S. District Judge Kathleen Cardone’s ruling means federal contractors can’t continue construction in the national park or surrounding areas until a lawsuit opposing the work is resolved.",
-      "publisher": "The Texas Tribune",
-      "permissionUrl": "https://www.texastribune.org/republishing-guidelines/",
-      "photo": {
-        "id": "tt-245163-38011bdbb747e1c3",
-        "url": "https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/10/20260813-Big-Bend-Clearing-KG-12.jpg?fit=1024%2C683&ssl=1",
-        "caption": "Southwest Valley employees survey an area in the parking lot of a river access area off of Ross Maxwell Scenic Drive in Big Bend National Park on Aug. 13, 2026.",
-        "credit": "Kaylee Greenlee for The Texas Tribune",
-        "width": 1024,
-        "height": 683
-      }
-    },
-    {
-      "id": "tt-245116",
-      "title": "Austin man has surgery 11 days after being shot by ICE agent",
-      "url": "https://www.texastribune.org/2026/10/01/texas-wilber-rafael-garces-perez-ice-shooting-surgery/",
-      "author": "Zach Leggio",
-      "publishedAt": "2026-10-02T01:45:01.000Z",
-      "excerpt": "The surgery on the Venezuelan national, who has been in custody since his Sept. 20 run-in with an immigration officer, removed the bullet lodged in his back.",
-      "publisher": "The Texas Tribune",
-      "permissionUrl": "https://www.texastribune.org/republishing-guidelines/",
-      "photo": {
-        "id": "tt-245116-2db0d40c29114a45",
-        "url": "https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/09/20260922-ICE-PRESSER-009.jpg?fit=1024%2C683&ssl=1",
-        "caption": "A video of Wilber Rafael Garces Perez after he was shot by an ICE officer is shown during a news conference conducted by Austin Mayor Kirk Watson and Austin PD Chief Lisa Davis on Sept. 22, 2026, regarding the Sept. 20 shooting.",
-        "credit": "Jacob Lujan/The Texas Tribune",
-        "width": 1024,
-        "height": 683
-      }
-    },
-    {
-      "id": "tt-244931",
-      "title": "Texas schools reported losing 14,200 immigrant kids last year. The true number is likely higher.",
-      "url": "https://www.texastribune.org/2026/09/30/immigrant-students-enrollment-texas-schools/",
-      "author": "Megan Menchaca",
-      "publishedAt": "2026-09-30T21:58:12.000Z",
-      "excerpt": "The actual enrollment loss amid increased deportation efforts is much higher as the federal definition that identifies immigrant students is limited, experts said.",
-      "publisher": "The Texas Tribune",
-      "permissionUrl": "https://www.texastribune.org/republishing-guidelines/",
-      "photo": {
-        "id": "tt-244931-6cefbb6e9d74b69e",
-        "url": "https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/09/0913-Odessa-School-Tours-EH-18.jpg?fit=1024%2C683&ssl=1",
-        "caption": "Nimitz Middle School students take part in a class activity on Sept. 13, 2023 in Odessa.",
-        "credit": "Eli Hartman/The Texas Tribune",
-        "width": 1024,
-        "height": 683
-      }
-    },
-    {
-      "id": "tt-244758",
-      "title": "Austin man shot by ICE agent charged with assault, resisting arrest",
-      "url": "https://www.texastribune.org/2026/09/29/ice-texas-shooting-wilber-rafael-garces-perez-criminal-complaint/",
-      "author": "Zach Leggio",
-      "publishedAt": "2026-09-29T16:28:57.000Z",
-      "excerpt": "In a federal criminal complaint, DHS says Wilber Rafael Garces Perez knew he was fleeing federal agents and his car’s sideview mirror struck an officer. A judge ordered him to remain in detention.",
-      "publisher": "The Texas Tribune",
-      "permissionUrl": "https://www.texastribune.org/republishing-guidelines/",
-      "photo": {
-        "id": "tt-244758-92b838fbf43222e7",
-        "url": "https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/09/20260920-ICE-SHOOTING-JL-54.jpg?fit=1024%2C683&ssl=1",
-        "caption": "Immigration and Customs Enforcement agents at the scene where Wilber Rafael Garces Perez, a Venezuelan man, was shot and injured in Austin on Sept. 20, 2026.",
-        "credit": "Jacob Lujan/The Texas Tribune",
         "width": 1024,
         "height": 683
       }
