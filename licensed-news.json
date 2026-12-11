@@ -1,9 +1,57 @@
 {
   "source": "The Texas Tribune",
-  "retrievedAt": "2026-12-10T04:31:43.143Z",
-  "policyCheckedAt": "2026-12-10T04:31:43.143Z",
+  "retrievedAt": "2026-12-11T06:48:09.514Z",
+  "policyCheckedAt": "2026-12-11T06:48:09.514Z",
   "policyDigest": "83e8cafce5e3cba8d74297f86204f3a50ff06a6f6cd84ed93dac0bc33fc2d1d5",
   "articles": [
+    {
+      "id": "tt-256593",
+      "title": "Local prosecutors take on ICE over use of deadly force in Texas, citing lack of trust",
+      "url": "https://www.texastribune.org/2026/12/10/texas-ice-shooting-district-attorneys-san-antonio-houston-austin/",
+      "author": "Colleen DeGuzman, Lomi Kriel, Eleanor Klibanoff",
+      "publishedAt": "2026-12-10T16:01:30.000Z",
+      "excerpt": "Democratic district attorneys in Houston, San Antonio and Austin say their investigations act as a check on federal immigration officers.",
+      "publisher": "The Texas Tribune",
+      "permissionUrl": "https://www.texastribune.org/republishing-guidelines/"
+    },
+    {
+      "id": "tt-255932",
+      "title": "Texas police arrested at least 48 people under a blocked immigration law. Many were deported.",
+      "url": "https://www.texastribune.org/2026/12/10/texas-senate-bill-4-immigration-improper-arrests-sb4/",
+      "author": "Alex Nguyen and Uriel J. García, Uriel J. García, Eddie Gaspar, Apurva Mahajan, Alejandro Serrano",
+      "publishedAt": "2026-12-10T11:00:00.000Z",
+      "excerpt": "One small police department near Waco made nearly half of the arrests when the 2023 law was not in effect, a Texas Tribune investigation found. Most started as traffic stops.",
+      "publisher": "The Texas Tribune",
+      "permissionUrl": "https://www.texastribune.org/republishing-guidelines/"
+    },
+    {
+      "id": "tt-256161",
+      "title": "What to know about Texas’ SB 4 immigration law and why arrests reached far beyond the border",
+      "url": "https://www.texastribune.org/2026/12/10/texas-senate-bill-4-immigration-law-illegal-entry-sb4-explainer/",
+      "author": "Alex Nguyen",
+      "publishedAt": "2026-12-10T11:00:00.000Z",
+      "excerpt": "Senate Bill 4 makes illegally crossing the Texas-Mexico border a state crime. Here’s a summary of what we found about the law — and why some police aren’t using it.",
+      "publisher": "The Texas Tribune",
+      "permissionUrl": "https://www.texastribune.org/republishing-guidelines/"
+    },
+    {
+      "id": "tt-256264",
+      "title": "As Texas fights to keep illegal border crossing a state crime, some officers see little need for it",
+      "url": "https://www.texastribune.org/2026/12/10/texas-senate-bill-4-immigration-legal-arrests-sb4/",
+      "author": "Alex Nguyen, Uriel J. García, Apurva Mahajan",
+      "publishedAt": "2026-12-10T11:00:00.000Z",
+      "excerpt": "Senate Bill 4 is playing out in a drastically different immigration landscape than the one Texas lawmakers faced in 2023 when they passed the bill.",
+      "publisher": "The Texas Tribune",
+      "permissionUrl": "https://www.texastribune.org/republishing-guidelines/",
+      "photo": {
+        "id": "tt-256264-ff4d56648839f557",
+        "url": "https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/12/20261207-Chanze-Fowler-SB4-PT-09.jpg?fit=1024%2C683&ssl=1",
+        "caption": "Hartley County Sheriff Chanze Fowler outside his Dalhart office on Dec. 7, 2026.",
+        "credit": "Phoebe Terry for The Texas Tribune",
+        "width": 1024,
+        "height": 683
+      }
+    },
     {
       "id": "tt-256450",
       "title": "Congress passes Cornyn-Pfluger bill to expand Big Bend National Park",
@@ -412,70 +460,6 @@
         "url": "https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/10/0627-Migrant-Truck-NW-10.jpg?fit=1024%2C683&ssl=1",
         "caption": "53 migrants died in an abandoned tractor-trailer found near Lackland Air Force Base in San Antonio on June 27, 2022.",
         "credit": "Nick Wagner for The Texas Tribune",
-        "width": 1024,
-        "height": 683
-      }
-    },
-    {
-      "id": "tt-247225",
-      "title": "Dallas man who died in Laredo ICE facility was lawful permanent resident",
-      "url": "https://www.texastribune.org/2026/10/19/texas-permanent-resident-ice-death-laredo-green-card/",
-      "author": "Colleen DeGuzman, Alex Nguyen, Uriel J. García",
-      "publishedAt": "2026-10-19T22:57:40.000Z",
-      "excerpt": "ICE said Emiliano Andrade-Covarrubias obtained his legal status fraudulently because he failed to disclose a 2004 arrest for theft. His daughter disputes that.",
-      "publisher": "The Texas Tribune",
-      "permissionUrl": "https://www.texastribune.org/republishing-guidelines/",
-      "photo": {
-        "id": "tt-247225-cf3083c9cc30bf24",
-        "url": "https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/04/0401-ICE-Raid-Minor-EG-37-.jpg?fit=1024%2C683&ssl=1",
-        "caption": "A U.S. Immigration and Customs Enforcement agent’s badge is seen in front of the J.J. Pickle Federal Building in Austin on April 1, 2025.",
-        "credit": "Eddie Gaspar/The Texas Tribune",
-        "width": 1024,
-        "height": 683
-      }
-    },
-    {
-      "id": "tt-247101",
-      "title": "Migrant found dead at Laredo ICE facility",
-      "url": "https://www.texastribune.org/2026/10/18/migrant-found-dead-ice-laredo/",
-      "author": "Colleen DeGuzman, Alex Nguyen",
-      "publishedAt": "2026-10-18T16:47:28.000Z",
-      "excerpt": "The death was confirmed by U.S. Rep. Henry Cuellar, who said the 56-year-old Mexican national was found unresponsive in his cell. He’s the seventh person in Texas to die while detained by ICE this year.",
-      "publisher": "The Texas Tribune",
-      "permissionUrl": "https://www.texastribune.org/republishing-guidelines/"
-    },
-    {
-      "id": "tt-246284",
-      "title": "Harris County prosecutor to investigate ICE striking Houston man with vehicle",
-      "url": "https://www.texastribune.org/2026/10/13/ice-houston-hit-pedestrian-car-criminal-investigation/",
-      "author": "Uriel J. García",
-      "publishedAt": "2026-10-13T22:44:17.000Z",
-      "excerpt": "District Attorney Sean Teare said his office is investigating whether an ICE agent in an SUV intentionally struck Miguel Parra-Hernandez as he fled.",
-      "publisher": "The Texas Tribune",
-      "permissionUrl": "https://www.texastribune.org/republishing-guidelines/",
-      "photo": {
-        "id": "tt-246284-4efe7810ff994e33",
-        "url": "https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/10/20260724_SAN_ICEShooting_hearing_19_1.jpg?fit=1024%2C683&ssl=1",
-        "caption": "Harris Co. District Attorney Sean Teare speaks during an oversight hearing about the July 7 fatal shooting of Lorenzo Salgado Araujo, in Houston on July 24, 2026.",
-        "credit": "Jon Shapley for The Texas Tribune",
-        "width": 1024,
-        "height": 683
-      }
-    },
-    {
-      "id": "tt-246194",
-      "title": "San Antonio sues to block plans to convert warehouse into an ICE detention center",
-      "url": "https://www.texastribune.org/2026/10/13/dhs-ice-warehouse-san-antonio-lawsuit-environmental-impact/",
-      "author": "Alex Nguyen",
-      "publishedAt": "2026-10-13T19:18:33.000Z",
-      "excerpt": "The city argued that federal officials failed to review the environmental impact of a proposed facility that could hold 1,500 people a day.",
-      "publisher": "The Texas Tribune",
-      "permissionUrl": "https://www.texastribune.org/republishing-guidelines/",
-      "photo": {
-        "id": "tt-246194-57e0a4776ab1ab1b",
-        "url": "https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/10/20261002-Castro-Migrants-and-Detention-Hearing-CL-37.jpg?fit=1024%2C683&ssl=1",
-        "caption": "A sign reading “ICE Out of SATX” is seen at a field hearing with elected officials hearing testimony about a proposed ICE facility and immigration enforcement efforts by the federal government, in San Antonio on Oct. 2, 2026.",
-        "credit": "Christopher Lee for The Texas Tribune",
         "width": 1024,
         "height": 683
       }
