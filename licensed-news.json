@@ -1,9 +1,27 @@
 {
   "source": "The Texas Tribune",
-  "retrievedAt": "2026-12-11T06:48:09.514Z",
-  "policyCheckedAt": "2026-12-11T06:48:09.514Z",
+  "retrievedAt": "2026-12-12T06:44:59.708Z",
+  "policyCheckedAt": "2026-12-12T06:44:59.708Z",
   "policyDigest": "83e8cafce5e3cba8d74297f86204f3a50ff06a6f6cd84ed93dac0bc33fc2d1d5",
   "articles": [
+    {
+      "id": "tt-256800",
+      "title": "ICE releases family members of Honduran man a federal agent shot in San Antonio",
+      "url": "https://www.texastribune.org/2026/12/11/san-antonio-ice-shooting-family-released/",
+      "author": "Ayden Runnels",
+      "publishedAt": "2026-12-11T23:15:50.000Z",
+      "excerpt": "Lawmakers and advocates had called for the release of José Marcos Izaguirre’s brother and cousin because they witnessed the incident.",
+      "publisher": "The Texas Tribune",
+      "permissionUrl": "https://www.texastribune.org/republishing-guidelines/",
+      "photo": {
+        "id": "tt-256800-b46d852ee14669d1",
+        "url": "https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/12/20261209-Ice-Vigil-San-Antonio-BB-08.jpg?fit=1024%2C683&ssl=1",
+        "caption": "Community members sing \"Silent Night\" at a candlelight vigil outside of University Hospital, where José Marcos Izaguirre, a 44-year-old Honduran man who was shot from behind by an ICE agent, is recovering in San Antonio on Dec. 9, 2026.",
+        "credit": "Brenda Bazán for The Texas Tribune",
+        "width": 1024,
+        "height": 683
+      }
+    },
     {
       "id": "tt-256593",
       "title": "Local prosecutors take on ICE over use of deadly force in Texas, citing lack of trust",
@@ -442,24 +460,6 @@
         "url": "https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/10/20260822-Bluebonnet-Detention-Center-RE-01.jpg?fit=1024%2C683&ssl=1",
         "caption": "The entrance to the Bluebonnet Detention Center in Anson on Aug. 22, 2026. The privately run immigration detention center is operated by Management & Training Corporation, under contract with U.S. Immigration and Customs Enforcement.",
         "credit": "Ronald W. Erdrich for The Texas Tribune",
-        "width": 1024,
-        "height": 683
-      }
-    },
-    {
-      "id": "tt-247701",
-      "title": "Guatemalan man gets 30 years for role in San Antonio smuggling deaths of 53 migrants",
-      "url": "https://www.texastribune.org/2026/10/21/immigrant-deaths-san-antonio-texas-criminal-case-sentencing/",
-      "author": "Uriel J. García",
-      "publishedAt": "2026-10-21T20:11:03.000Z",
-      "excerpt": "Rigoberto Ramon Miranda-Orozco received a 30-year prison sentence in a San Antonio migrant smuggling case that left 53 people dead.",
-      "publisher": "The Texas Tribune",
-      "permissionUrl": "https://www.texastribune.org/republishing-guidelines/",
-      "photo": {
-        "id": "tt-247701-83261b3c192c21cd",
-        "url": "https://i0.wp.com/www.texastribune.org/wp-content/uploads/2026/10/0627-Migrant-Truck-NW-10.jpg?fit=1024%2C683&ssl=1",
-        "caption": "53 migrants died in an abandoned tractor-trailer found near Lackland Air Force Base in San Antonio on June 27, 2022.",
-        "credit": "Nick Wagner for The Texas Tribune",
         "width": 1024,
         "height": 683
       }
