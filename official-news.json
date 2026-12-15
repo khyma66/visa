@@ -1,7 +1,30 @@
 {
   "source": "Federal Register",
-  "retrievedAt": "2026-12-14T04:29:52.949Z",
+  "retrievedAt": "2026-12-15T10:55:02.750Z",
   "articles": [
+    {
+      "id": "2026-25507",
+      "title": "Agency Information Collection Activities; Extension, Without Change, of a Currently Approved Collection: Waiver of Rights, Privileges, Exemptions and Immunities",
+      "url": "https://www.federalregister.gov/documents/2026/12/15/2026-25507/agency-information-collection-activities-extension-without-change-of-a-currently-approved-collection",
+      "publishedOn": "2026-12-15",
+      "type": "Notice",
+      "agencies": [
+        "Homeland Security Department",
+        "U.S. Citizenship and Immigration Services"
+      ],
+      "summary": "The Department of Homeland Security (DHS), U.S. Citizenship and Immigration Services (USCIS) invites the general public and other Federal agencies to comment upon this proposed extension of a currently approved collection of information. In accordance with the Paperwork Reduction Act (PRA) of 1995, the information collection notice is published in the Federal Register to obtain comments regarding the nature of the information collection, the categories of respondents, the estimated burden (i.e., the time, effort, and resources used by the respondents to respond), the estimated cost to the respondent, and the actual information collection instruments."
+    },
+    {
+      "id": "2026-25482",
+      "title": "Amending the Premium Processing Timeframe",
+      "url": "https://www.federalregister.gov/documents/2026/12/15/2026-25482/amending-the-premium-processing-timeframe",
+      "publishedOn": "2026-12-15",
+      "type": "Proposed Rule",
+      "agencies": [
+        "Homeland Security Department"
+      ],
+      "summary": "The Department of Homeland Security proposes to amend its premium processing regulations to increase the integrity of USCIS' premium processing program. This rule proposes to require certain conditions be met before starting the premium processing timeframe; expand the scenarios under which the timeframe will stop and recommence; modify when the timeframe is satisfied or stopped; expand the circumstances under which USCIS may retain the premium processing fee; and extend the timeframe from 15 to 30 business days for petitions filed for aliens with extraordinary ability and outstanding professors and researchers."
+    },
     {
       "id": "2026-25257",
       "title": "Exercise of Time-Limited Authority To Increase the Fiscal Year 2027 Numerical Limitation for the H-2B Temporary Nonagricultural Worker Program",
@@ -260,29 +283,6 @@
         "U.S. Citizenship and Immigration Services"
       ],
       "summary": "The Department of Homeland Security (DHS), U.S. Citizenship and Immigration Services (USCIS) invites the general public and other Federal agencies to comment upon this proposed revision of a currently approved collection of information. In accordance with the Paperwork Reduction Act (PRA) of 1995, the information collection notice is published in the Federal Register to obtain comments regarding the nature of the information collection, the categories of respondents, the estimated burden (i.e., the time, effort, and resources used by the respondents to respond), the estimated cost to the respondent, and the actual information collection instruments."
-    },
-    {
-      "id": "2026-21683",
-      "title": "Agency Information Collection Activities: Extension of a Currently Approved Collection: Electronic Bonds Online (eBonds) Access",
-      "url": "https://www.federalregister.gov/documents/2026/10/23/2026-21683/agency-information-collection-activities-extension-of-a-currently-approved-collection-electronic",
-      "publishedOn": "2026-10-23",
-      "type": "Notice",
-      "agencies": [
-        "Homeland Security Department",
-        "U.S. Immigration and Customs Enforcement"
-      ],
-      "summary": "In accordance with the Paperwork Reduction Act (PRA) of 1995 the Department of Homeland Security (DHS), U.S. Immigration and Customs Enforcement (ICE) will submit the following Information Collection Request (ICR) to the Office of Management and Budget (OMB) for review and clearance. This information collection was previously published in the Federal Register on December 15, 2025, allowing for a 60-day comment period. In the 60-day notice, the burden hours on the public were stated incorrectly. Those have now been changed to the correct values. ICE received several comments which have been addressed in the supporting statement available on www.reginfo.gov/public/do/PRAMain. The purpose of this notice is to allow an additional 30 days for public comments."
-    },
-    {
-      "id": "2026-21063",
-      "title": "Privacy Act of 1974; Implementation",
-      "url": "https://www.federalregister.gov/documents/2026/10/15/2026-21063/privacy-act-of-1974-implementation",
-      "publishedOn": "2026-10-15",
-      "type": "Proposed Rule",
-      "agencies": [
-        "Justice Department"
-      ],
-      "summary": "In the Notice section of today's Federal Register, the Executive Office for Immigration Review (EOIR), a component within the United States Department of Justice (DOJ or Department), has published a notice of a new system of records titled \"Fraud and Abuse Prevention Program Records\" and numbered JUSTICE/EOIR-006. This system of records is exempt from U.S.C. 552a(c)(3) and (d) pursuant to 5 U.S.C. 552a (k)(2). EOIR proposes to exempt this system of records from certain provisions of the Privacy Act in order to protect law enforcement sensitive materials maintained in the system. For the reasons provided below, the Department proposes to amend its Privacy Act regulations by exempting records in this system from certain provisions of the Privacy Act. Public comment is invited."
     }
   ]
 }
