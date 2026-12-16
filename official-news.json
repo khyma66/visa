@@ -1,7 +1,43 @@
 {
   "source": "Federal Register",
-  "retrievedAt": "2026-12-16T06:41:03.693Z",
+  "retrievedAt": "2026-12-16T21:51:13.344Z",
   "articles": [
+    {
+      "id": "2026-25582",
+      "title": "Agency Information Collection Activities; Revision of a Currently Approved Collection: Petition for Alien Relative",
+      "url": "https://www.federalregister.gov/documents/2026/12/16/2026-25582/agency-information-collection-activities-revision-of-a-currently-approved-collection-petition-for",
+      "publishedOn": "2026-12-16",
+      "type": "Notice",
+      "agencies": [
+        "Homeland Security Department",
+        "U.S. Citizenship and Immigration Services"
+      ],
+      "summary": "The Department of Homeland Security (DHS), U.S. Citizenship and Immigration Services (USCIS) will be submitting the following information collection request to the Office of Management and Budget (OMB) for review and clearance in accordance with the Paperwork Reduction Act of 1995. The purpose of this notice is to allow an additional 30 days for public comments."
+    },
+    {
+      "id": "2026-25542",
+      "title": "Agency Information Collection Activities; Revision of a Currently Approved Collection: Request for Cancellation of Public Charge Bond",
+      "url": "https://www.federalregister.gov/documents/2026/12/16/2026-25542/agency-information-collection-activities-revision-of-a-currently-approved-collection-request-for",
+      "publishedOn": "2026-12-16",
+      "type": "Notice",
+      "agencies": [
+        "Homeland Security Department",
+        "U.S. Citizenship and Immigration Services"
+      ],
+      "summary": "The Department of Homeland Security (DHS), U.S. Citizenship and Immigration Services (USCIS) invites the general public and other Federal agencies to comment upon this proposed revision of a currently approved collection of information. In accordance with the Paperwork Reduction Act (PRA) of 1995, the information collection notice is published in the Federal Register to obtain comments regarding the nature of the information collection, the categories of respondents, the estimated burden (i.e. the time, effort, and resources used by the respondents to respond), the estimated cost to the respondent, and the actual information collection instruments."
+    },
+    {
+      "id": "2026-25540",
+      "title": "Agency Information Collection Activities; Revision of a Currently Approved Collection: Immigration Public Charge Bond",
+      "url": "https://www.federalregister.gov/documents/2026/12/16/2026-25540/agency-information-collection-activities-revision-of-a-currently-approved-collection-immigration",
+      "publishedOn": "2026-12-16",
+      "type": "Notice",
+      "agencies": [
+        "Homeland Security Department",
+        "U.S. Citizenship and Immigration Services"
+      ],
+      "summary": "The Department of Homeland Security (DHS), U.S. Citizenship and Immigration Services (USCIS) invites the general public and other Federal agencies to comment upon this proposed revision of a currently approved collection of information. In accordance with the Paperwork Reduction Act (PRA) of 1995, the information collection notice is published in the Federal Register to obtain comments regarding the nature of the information collection, the categories of respondents, the estimated burden (i.e., the time, effort, and resources used by the respondents to respond), the estimated cost to the respondent, and the actual information collection instruments."
+    },
     {
       "id": "2026-25507",
       "title": "Agency Information Collection Activities; Extension, Without Change, of a Currently Approved Collection: Waiver of Rights, Privileges, Exemptions and Immunities",
@@ -248,41 +284,6 @@
         "Homeland Security Department"
       ],
       "summary": "This notice announces the decision of the Secretary of Homeland Security (Secretary) to suspend the Commonwealth of the Northern Mariana Islands (CNMI) Economic Vitality & Security Travel Authorization Program (EVS-TAP). EVS-TAP allows prescreened nationals of the People's Republic of China (PRC) to travel to the CNMI without a visa for temporary visits under specified conditions. Pursuant to the Immigration and Nationality Act and Department of Homeland Security (DHS) regulations, the Secretary has broad authority to suspend the program for good cause, including threats to national security, law enforcement interests, and immigration enforcement. The Secretary has determined that there is good cause to suspend EVS-TAP, while DHS, in consultation with the Secretary of State and the Secretary of the Interior, evaluates the program."
-    },
-    {
-      "id": "2026-21775",
-      "title": "Agency Information Collection Activities; Proposed Collection eComments Requested; Revision of a Previously Approved Collection; Application for Cancellation of Removal (Form EOIR-42A) for Certain Permanent Residents; and Application for Cancellation of Removal and Adjustment of Status (Form EOIR-42B) for Certain Nonpermanent Residents",
-      "url": "https://www.federalregister.gov/documents/2026/10/26/2026-21775/agency-information-collection-activities-proposed-collection-ecomments-requested-revision-of-a",
-      "publishedOn": "2026-10-26",
-      "type": "Notice",
-      "agencies": [
-        "Justice Department"
-      ],
-      "summary": "The Executive Office for Immigration Review (EOIR), Department of Justice (DOJ), will be submitting the following information collection request (ICR) to the Office of Management and Budget (OMB) for review and approval in accordance with the Paperwork Reduction Act of 1995. The proposed information collection was previously published in the Federal Register on August 20, 2026, 91 FR 53897, allowing a 60- day comment period."
-    },
-    {
-      "id": "2026-21698",
-      "title": "Agency Information Collection Activities; Extension, Without Change, of a Currently Approved Collection: Application To Register Permanent Residence or Adjust Status",
-      "url": "https://www.federalregister.gov/documents/2026/10/23/2026-21698/agency-information-collection-activities-extension-without-change-of-a-currently-approved-collection",
-      "publishedOn": "2026-10-23",
-      "type": "Notice",
-      "agencies": [
-        "Homeland Security Department",
-        "U.S. Citizenship and Immigration Services"
-      ],
-      "summary": "The Department of Homeland Security (DHS), U.S. Citizenship and Immigration Services (USCIS) invites the general public and other Federal agencies to comment upon this proposed extension of a currently approved collection of information. In accordance with the Paperwork Reduction Act (PRA) of 1995, the information collection notice is published in the Federal Register to obtain comments regarding the nature of the information collection, the categories of respondents, the estimated burden (i.e. the time, effort, and resources used by the respondents to respond), the estimated cost to the respondent, and the actual information collection instruments."
-    },
-    {
-      "id": "2026-21684",
-      "title": "Agency Information Collection Activities; Revision of a Currently Approved Collection: Application for Travel Documents, Parole Documents, and Arrival/Departure Records",
-      "url": "https://www.federalregister.gov/documents/2026/10/23/2026-21684/agency-information-collection-activities-revision-of-a-currently-approved-collection-application-for",
-      "publishedOn": "2026-10-23",
-      "type": "Notice",
-      "agencies": [
-        "Homeland Security Department",
-        "U.S. Citizenship and Immigration Services"
-      ],
-      "summary": "The Department of Homeland Security (DHS), U.S. Citizenship and Immigration Services (USCIS) invites the general public and other Federal agencies to comment upon this proposed revision of a currently approved collection of information. In accordance with the Paperwork Reduction Act (PRA) of 1995, the information collection notice is published in the Federal Register to obtain comments regarding the nature of the information collection, the categories of respondents, the estimated burden (i.e., the time, effort, and resources used by the respondents to respond), the estimated cost to the respondent, and the actual information collection instruments."
     }
   ]
 }
