@@ -89,6 +89,7 @@ const securityDevLimits = {
   SECURITY_ARCHIVE_LIMIT: { namespace_id:'6501432', simple:{limit:12,period:60} },
   SECURITY_EVENT_SAMPLE: { namespace_id:'6501433', simple:{limit:1,period:60} },
   SECURITY_EVENT_BUDGET: { namespace_id:'6501434', simple:{limit:60,period:60} },
+  MEMBER_API_LIMIT: { namespace_id:'6501435', simple:{limit:30,period:60} },
 };
 export function verifyDevelopmentSyncSettings(settings) {
   const stored = Object.fromEntries((settings.bindings ?? []).filter(row => row.type === 'plain_text').map(row => [row.name, row.text]));

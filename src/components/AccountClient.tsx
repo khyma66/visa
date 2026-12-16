@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { NotificationSettings } from './NotificationSettings';
+import { AccountApiKeys } from './AccountApiKeys';
 import { PrivateContactPhone } from './PrivateContactPhone';
 import { useSearchParams } from 'next/navigation';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
@@ -143,6 +144,7 @@ function AccountSettings() {
       </>}
     </section>
     <NotificationSettings />
+    <AccountApiKeys />
     <section className="p-5 sm:p-7"><h2 className="text-xl font-bold capitalize">Privacy and support</h2><div className="mt-4 flex flex-wrap gap-5 text-sm font-semibold text-blue-700 capitalize"><Link href="/privacy-choices" className="underline capitalize">Privacy choices</Link><Link href="/contact" className="underline capitalize">Request account help or deletion</Link></div></section>
   </div>;
 }
