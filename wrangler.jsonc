@@ -36,7 +36,8 @@
     {"name":"SECURITY_READ_LIMIT","namespace_id":"6501401","simple":{"limit":300,"period":60}},
     {"name":"SECURITY_ARCHIVE_LIMIT","namespace_id":"6501402","simple":{"limit":12,"period":60}},
     {"name":"SECURITY_EVENT_SAMPLE","namespace_id":"6501403","simple":{"limit":1,"period":60}},
-    {"name":"SECURITY_EVENT_BUDGET","namespace_id":"6501404","simple":{"limit":60,"period":60}}
+    {"name":"SECURITY_EVENT_BUDGET","namespace_id":"6501404","simple":{"limit":60,"period":60}},
+    {"name":"MEMBER_API_LIMIT","namespace_id":"6501405","simple":{"limit":30,"period":60}}
   ],
   "version_metadata": {
     "binding": "CF_VERSION_METADATA"
@@ -48,7 +49,8 @@
         {"name":"SECURITY_READ_LIMIT","namespace_id":"6501411","simple":{"limit":300,"period":60}},
         {"name":"SECURITY_ARCHIVE_LIMIT","namespace_id":"6501412","simple":{"limit":12,"period":60}},
         {"name":"SECURITY_EVENT_SAMPLE","namespace_id":"6501413","simple":{"limit":1,"period":60}},
-        {"name":"SECURITY_EVENT_BUDGET","namespace_id":"6501414","simple":{"limit":60,"period":60}}
+        {"name":"SECURITY_EVENT_BUDGET","namespace_id":"6501414","simple":{"limit":60,"period":60}},
+    {"name":"MEMBER_API_LIMIT","namespace_id":"6501415","simple":{"limit":30,"period":60}}
       ],
       "workers_dev": true,
       "routes": [
@@ -79,7 +81,8 @@
         {"name":"SECURITY_READ_LIMIT","namespace_id":"6501421","simple":{"limit":300,"period":60}},
         {"name":"SECURITY_ARCHIVE_LIMIT","namespace_id":"6501422","simple":{"limit":12,"period":60}},
         {"name":"SECURITY_EVENT_SAMPLE","namespace_id":"6501423","simple":{"limit":1,"period":60}},
-        {"name":"SECURITY_EVENT_BUDGET","namespace_id":"6501424","simple":{"limit":60,"period":60}}
+        {"name":"SECURITY_EVENT_BUDGET","namespace_id":"6501424","simple":{"limit":60,"period":60}},
+    {"name":"MEMBER_API_LIMIT","namespace_id":"6501425","simple":{"limit":30,"period":60}}
       ],
       "workers_dev": true,
       "vars": {
@@ -97,7 +100,8 @@
         {"name":"SECURITY_READ_LIMIT","namespace_id":"6501431","simple":{"limit":300,"period":60}},
         {"name":"SECURITY_ARCHIVE_LIMIT","namespace_id":"6501432","simple":{"limit":12,"period":60}},
         {"name":"SECURITY_EVENT_SAMPLE","namespace_id":"6501433","simple":{"limit":1,"period":60}},
-        {"name":"SECURITY_EVENT_BUDGET","namespace_id":"6501434","simple":{"limit":60,"period":60}}
+        {"name":"SECURITY_EVENT_BUDGET","namespace_id":"6501434","simple":{"limit":60,"period":60}},
+    {"name":"MEMBER_API_LIMIT","namespace_id":"6501435","simple":{"limit":30,"period":60}}
       ],
       "workers_dev": false,
       "routes": [
