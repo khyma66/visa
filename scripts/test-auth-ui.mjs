@@ -36,6 +36,7 @@ const dependencies = {
   './PrivateContactPhone': dataUrl('export const PrivateContactPhone=()=>null;'),
   './NotificationLinks': dataUrl('export const NotificationLinks=()=>null;'),
   './NotificationSettings': dataUrl('export const NotificationSettings=()=>null;'),
+  './AccountApiKeys': dataUrl('export const AccountApiKeys=()=>null;'),
   './TurnstileCheck': dataUrl('export function TurnstileCheck(){return null;}'),
   'react/jsx-runtime': jsx, react: hooks, 'next/link': links, 'next/navigation': navigation,
   './AuthProvider': auth, '@/components/AuthProvider': auth,
