@@ -11,6 +11,7 @@ const dependencies = {
   './PrivateContactPhone': asModule('export const PrivateContactPhone=()=>null;'),
   './NotificationLinks': asModule('export const NotificationLinks=()=>null;'),
   './NotificationSettings': asModule('export const NotificationSettings=()=>null;'),
+  './AccountApiKeys': asModule('export const AccountApiKeys=()=>null;'),
   'react/jsx-runtime': import.meta.resolve('react/jsx-runtime'),
   react: asModule(`export function useState(initial){const s=globalThis.__accountPresentation;const index=s.index++;return [Object.hasOwn(s.values,index)?s.values[index]:(typeof initial==='function'?initial():initial),value=>s.updates.push([index,value])];}
     export function useRef(initial){const s=globalThis.__accountPresentation;const index=s.refIndex++;return {current:Object.hasOwn(s.refs,index)?s.refs[index]:initial};}
