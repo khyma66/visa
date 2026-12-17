@@ -34,6 +34,7 @@ const dependencies = {
   './RelatedQuestions': dataUrl('export function RelatedQuestions(){return null;}'),
   './AssistantPanel': dataUrl('export function AssistantPanel(){return null;}'),
   './TopicCollections': dataUrl('export function TopicCollections(){return null;}'),
+  './CommunityDigest': dataUrl('export const CommunityDigest=()=>null;'),
   './QuestionCard': dataUrl(`import {jsx} from ${JSON.stringify(jsx)}; export function QuestionCard({question}){return jsx('article',{'data-question-id':question.id,children:question.title});}`),
   '@/lib/realtime': dataUrl('export function subscribeLive(){return ()=>{};}'),
 };
