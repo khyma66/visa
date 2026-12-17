@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
-import { Bell, BookOpen, Compass, Home, MessageCircle, Newspaper, NotebookPen, Plus, ShieldCheck, Tags, TrendingUp, Users } from 'lucide-react';
+import { Bell, BookOpen, Bot, Compass, Home, MessageCircle, Newspaper, NotebookPen, Plus, ShieldCheck, Tags, TrendingUp, Users } from 'lucide-react';
 import { useAuth } from './AuthProvider';
 import { useOwnerAccess } from './OwnerAccessProvider';
 import { AdminNavigation } from './AdminNavigation';
@@ -26,6 +26,7 @@ export function CommunityNavigation({ mobile = false, onNavigate }: { mobile?: b
       { href: '/us/en/news', label: 'News', icon: Newspaper },
       { href: '/us/en/experiences', label: 'Experience', icon: NotebookPen },
       { href: '/us/en/tags', label: 'Tags', icon: Tags },
+      ...(process.env.NEXT_PUBLIC_DEPLOYMENT_TARGET === 'development-sandbox' ? [{ href: '/us/en/assistant', label: 'Archive Assistant', icon: Bot }] : []),
     ] },
     { name: 'Your Communities', links: [
       { href: '/my-communities', label: 'My Communities', icon: Users },

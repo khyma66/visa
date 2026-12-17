@@ -16,7 +16,9 @@ const newVersion = '00000000-0000-4000-8000-000000000002';
 const values = { NEXT_PUBLIC_SITE_URL: DEV_SITE, NEXT_PUBLIC_SUPABASE_URL: DEV_DATABASE, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_dev_fixture_key_1234567890', NEXT_PUBLIC_TURNSTILE_SITE_KEY: 'public-dev-captcha' };
 function config() {
   const vars = developmentSyncEnvironment(values); delete vars.VISATHREADS_DEV_SYNC; delete vars.CLOUDFLARE_ENV;
-  return { name: DEV_WORKER, workers_dev: false, routes: ['visa-central.com', 'www.visa-central.com'].map(pattern => ({ pattern, custom_domain: true })), vars };
+  return { name: DEV_WORKER, workers_dev: false, routes: ['visa-central.com', 'www.visa-central.com'].map(pattern => ({ pattern, custom_domain: true })), vars,
+    durable_objects: { bindings: [{ name: 'COMMUNITY_DIGESTS', class_name: 'CommunityDigests' }] },
+    migrations: [{ tag: 'dev-community-digests-v1', new_sqlite_classes: ['CommunityDigests'] }] };
 }
 async function fixture(t) {
   const root = await mkdtemp(join(tmpdir(), 'visathreads-dev-sync-test-'));
@@ -46,13 +48,16 @@ test('dev sync environment only copies public dev settings and keeps all launch,
 
 test('dev Worker checks reject prod routes, live-fetch, provider bindings and plaintext credentials', () => {
   verifyDevelopmentSyncWorker(config());
-  verifyDevelopmentSyncWorker({ ...config(), services: [], kv_namespaces: [], durable_objects: { bindings: [] }, queues: { producers: [], consumers: [] } });
+  verifyDevelopmentSyncWorker({ ...config(), services: [], kv_namespaces: [], queues: { producers: [], consumers: [] } });
   for (const mutate of [
     c => { c.name = 'visaflow-dev'; }, c => { c.routes[0].pattern = 'visathreads.com'; }, c => { c.workers_dev = true; },
     c => { c.vars.NEXT_PUBLIC_SUPABASE_URL = 'https://cycnichledvqbxevrwnt.supabase.co'; }, c => { c.vars.ASSISTANT_ENABLED = 'true'; },
     c => { c.vars.PUBLIC_LAUNCH_APPROVED = 'true'; }, c => { c.vars.APIFY_LIVE_FETCH_ENABLED = 'true'; },
     c => { c.vars.GROQ_API_KEY = 'not-real'; }, c => { c.ai = { binding: 'AI' }; }, c => { c.services = [{ binding: 'PROD', service: 'visaflow-dev' }]; },
     c => { c.durable_objects = { bindings: [{ name: 'PROD', class_name: 'NotAllowed' }] }; },
+    c => { c.durable_objects.bindings.push({ name: 'EXTRA', class_name: 'CommunityDigests' }); },
+    c => { c.durable_objects.bindings[0].script_name = 'visaflow-dev'; }, c => { delete c.durable_objects; },
+    c => { c.migrations.push({ tag: 'v2', deleted_classes: ['CommunityDigests'] }); }, c => { c.migrations[0].tag = 'other'; },
     c => { c.unsafe = { bindings: [{ name: 'PROD', type: 'service', service: 'visaflow-dev' }] }; },
     c => { c.browser = { binding: 'BROWSER' }; }, c => { c.analytics_engine_datasets = [{ binding: 'PROD', dataset: 'prod' }]; },
   ]) { const value = config(); mutate(value); assert.throws(() => verifyDevelopmentSyncWorker(value)); }
@@ -73,7 +78,9 @@ test('unknown existing dev settings fail closed rather than being silently overw
   const legacy = verifyDevelopmentSyncSettings({ bindings: [...settings.bindings, { name: 'NEWS_REFRESH_ORIGIN', type: 'plain_text', text: DEV_SITE }] });
   assert.equal(legacy.NEWS_REFRESH_ORIGIN, DEV_SITE);
   assert.equal(developmentSyncEnvironment(legacy).NEWS_REFRESH_ORIGIN, undefined, 'Retired dev setting must not reach the replacement build');
-  for (const binding of [{ name: 'EXTRA_SECURITY_FLAG', text: 'true', type: 'plain_text' }, { name: 'PUBLIC_LAUNCH_APPROVED', text: 'true', type: 'plain_text' }, { name: 'AI', type: 'ai' }, { name: 'PROD_DATABASE', type: 'hyperdrive' }]) assert.throws(() => verifyDevelopmentSyncSettings({ bindings: [...settings.bindings, binding] }));
+  verifyDevelopmentSyncSettings({ bindings: [...settings.bindings, { name: 'COMMUNITY_DIGESTS', type: 'durable_object_namespace', class_name: 'CommunityDigests', namespace_id: 'x' }] });
+  for (const binding of [{ name: 'COMMUNITY_DIGESTS', type: 'durable_object_namespace', class_name: 'Other' }, { name: 'OTHER', type: 'durable_object_namespace', class_name: 'CommunityDigests' },
+    { name: 'COMMUNITY_DIGESTS', type: 'durable_object_namespace', class_name: 'CommunityDigests', script_name: 'visaflow-dev' }, { name: 'EXTRA_SECURITY_FLAG', text: 'true', type: 'plain_text' }, { name: 'PUBLIC_LAUNCH_APPROVED', text: 'true', type: 'plain_text' }, { name: 'AI', type: 'ai' }, { name: 'PROD_DATABASE', type: 'hyperdrive' }]) assert.throws(() => verifyDevelopmentSyncSettings({ bindings: [...settings.bindings, binding] }));
 });
 
 test('capture recognizes only the verified pre-assistant dev baseline and replaces its settings', () => {
