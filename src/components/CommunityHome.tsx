@@ -5,7 +5,7 @@ import { isImportedPost, topicLabel } from '@/lib/post-presentation';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { ArrowUpRight, Compass, MessageSquare, Plus, Search, SlidersHorizontal, Tags, X } from 'lucide-react';
+import { ArrowUpRight, Compass, MessageSquare, Plus, Search, Tags, X } from 'lucide-react';
 import { getCommunitySource, getQuestionPage } from '@/lib/community';
 import type { Question } from '@/lib/types';
 import { subscribeLive } from '@/lib/realtime';
@@ -17,18 +17,27 @@ import { ResizablePostLayout } from './ResizablePostLayout';
 import { EXPERIENCE_CATEGORIES, VISA_TYPES } from '@/lib/post-categories';
 
 const PAGE_SIZE = 20;
+const DEFAULT_VISA = 'F-1 / OPT';
+const FEED_VISAS = [DEFAULT_VISA, ...VISA_TYPES.filter(value => value !== DEFAULT_VISA), ''];
 const SORTS = [['newest', 'New'], ['activity', 'Active'], ['score', 'Top'], ['unanswered', 'Unanswered'], ['sos', 'SOS']] as const;
 type SortMode = typeof SORTS[number][0];
 type PostKind = '' | 'question' | 'discussion' | 'promotion';
+
+function visaFromQuery(params: URLSearchParams) {
+  const visa = params.get('visa')?.slice(0, 80) ?? '';
+  if (VISA_TYPES.includes(visa)) return visa;
+  // Global search/topic links should still find discussions across all visas.
+  if (visa === 'all' || ['q', 'tag', 'category', 'origin'].some(key => params.get(key))) return '';
+  return DEFAULT_VISA;
+}
 
 export function CommunityHome({ initialKind = '', experience = false }: { initialKind?: PostKind; experience?: boolean } = {}) {
   const { user, demoMode } = useAuth();
   const searchParams = useSearchParams();
   const queryString = searchParams.toString();
   const [questions, setQuestions] = useState<Question[]>([]);
-  const [initialPageSize, setInitialPageSize] = useState(0);
   const [search, setSearch] = useState('');
-  const [visaType, setVisaType] = useState('');
+  const [visaType, setVisaType] = useState(() => visaFromQuery(new URLSearchParams(queryString)));
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [sortMode, setSortMode] = useState<SortMode>('newest');
@@ -40,10 +49,10 @@ export function CommunityHome({ initialKind = '', experience = false }: { initia
   const [cursor, setCursor] = useState<Question>();
   const [loadingOlder, setLoadingOlder] = useState(false);
   const [revision, setRevision] = useState(0);
+  const [related, setRelated] = useState<Question | null>(null);
   const [category, setCategory] = useState('');
   const [origin, setOrigin] = useState<'' | 'member' | 'earlier'>('');
   const [loadedFilterKey, setLoadedFilterKey] = useState<string | null>(null);
-  const [selectedPostId, setSelectedPostId] = useState<string | null>(null);
   const olderLock = useRef<symbol | null>(null);
   const alive = useRef(true);
   const askTarget = sortMode === 'sos' ? '/ask?sos=1' : '/ask';
@@ -52,7 +61,7 @@ export function CommunityHome({ initialKind = '', experience = false }: { initia
   // Sort immediately over the already loaded rows while the fresh server page
   // arrives, but never present rows from a different search/filter as results.
   const contentFilterKey = JSON.stringify([search, tag, visaType, experience, category, origin]);
-  const filterKey = JSON.stringify([search, tag, visaType, sortMode, revision, experience, category, origin, kind]);
+  const filterKey = JSON.stringify([search, tag, visaType, sortMode, revision, experience, category, origin]);
   const filterRef = useRef(filterKey);
   filterRef.current = filterKey;
   const previousSearch = useRef(search);
@@ -63,8 +72,7 @@ export function CommunityHome({ initialKind = '', experience = false }: { initia
     const postKind = params.get('type');
     setSearch(params.get('q')?.slice(0, 200) ?? '');
     setTag(params.get('tag')?.slice(0, 60) ?? '');
-    const visa = params.get('visa')?.slice(0, 80) ?? '';
-    setVisaType(VISA_TYPES.includes(visa) ? visa : '');
+    setVisaType(visaFromQuery(params));
     const experienceCategory = params.get('category') ?? '';
     setCategory(experience && EXPERIENCE_CATEGORIES.includes(experienceCategory) ? experienceCategory : '');
     const source = params.get('origin');
@@ -74,7 +82,7 @@ export function CommunityHome({ initialKind = '', experience = false }: { initia
       window.history.replaceState(window.history.state, '', url);
     }
     setOrigin(source === 'member' ? 'member' : source === 'earlier' || source === 'archive' ? 'earlier' : '');
-    setSortMode(SORTS.some(([value]) => value === sort) && !(experience && sort === 'sos') ? sort as SortMode : 'newest');
+    setSortMode(SORTS.some(([value]) => value === sort) ? sort as SortMode : 'newest');
     setKind(experience ? '' : postKind === 'question' || postKind === 'discussion' || postKind === 'promotion' ? postKind : initialKind);
     setPage(1);
   }, [queryString, initialKind, experience]);
@@ -93,8 +101,8 @@ export function CommunityHome({ initialKind = '', experience = false }: { initia
     olderLock.current = null; setLoadingOlder(false);
     const fetchQuestions = () => {
       const dataOrigin = origin === 'earlier' ? 'archive' : origin;
-      void getQuestionPage({ search, tag: sortMode === 'sos' ? 'sos' : tag, visaType, sort: sortMode === 'sos' ? 'newest' : sortMode, experience, category, ...(kind ? {kind} : {}), ...(dataOrigin ? { origin: dataOrigin } : {}) })
-        .then((data) => { if (active) { setQuestions(data.questions); setInitialPageSize(data.questions.length); setMore(data.more); setCursor(data.cursor); setLoadedFilterKey(contentFilterKey); } })
+      void getQuestionPage({ search, tag: sortMode === 'sos' ? 'sos' : tag, visaType, sort: sortMode === 'sos' ? 'newest' : sortMode, experience, category, ...(dataOrigin ? { origin: dataOrigin } : {}) })
+        .then((data) => { if (active) { setQuestions(data.questions); setMore(data.more); setCursor(data.cursor); setLoadedFilterKey(contentFilterKey); } })
         .catch(() => { if (active) { setQuestions([]); setError('Questions could not be loaded. Please try again.'); } })
         .finally(() => { if (active) setLoading(false); });
     };
@@ -103,21 +111,19 @@ export function CommunityHome({ initialKind = '', experience = false }: { initia
     const timer = typing && search ? setTimeout(fetchQuestions, 200) : undefined;
     if (timer === undefined) fetchQuestions();
     return () => { active = false; clearTimeout(timer); };
-  }, [search, tag, visaType, sortMode, revision, experience, category, origin, kind]);
+  }, [search, tag, visaType, sortMode, revision, experience, category, origin]);
 
   async function loadOlder() {
-    const nextPage = Math.floor(visibleQuestions.length / PAGE_SIZE) + 1;
     if (loading || olderLock.current || !cursor) return;
     const operation = Symbol();
     olderLock.current = operation; setLoadingOlder(true);
     const requestedFilter = filterKey;
     try {
       const dataOrigin = origin === 'earlier' ? 'archive' : origin;
-      const data = await getQuestionPage({ search, tag: sortMode === 'sos' ? 'sos' : tag, visaType, sort: sortMode === 'sos' ? 'newest' : sortMode, before: cursor, experience, category, ...(kind ? {kind} : {}), ...(dataOrigin ? { origin: dataOrigin } : {}) });
+      const data = await getQuestionPage({ search, tag: sortMode === 'sos' ? 'sos' : tag, visaType, sort: sortMode === 'sos' ? 'newest' : sortMode, before: cursor, experience, category, ...(dataOrigin ? { origin: dataOrigin } : {}) });
       if (!alive.current || filterRef.current !== requestedFilter) return;
       setQuestions((current) => [...current, ...data.questions.filter((question) => !current.some((item) => item.id === question.id))]);
       setMore(data.more); setCursor(data.cursor); setError('');
-      goToPage(nextPage);
     } catch {
       if (alive.current && filterRef.current === requestedFilter) setError('More questions could not be loaded. Please try again.');
     } finally {
@@ -129,25 +135,29 @@ export function CommunityHome({ initialKind = '', experience = false }: { initia
   }
 
   function updateQuery(updates: Record<string, string>) {
-    setSelectedPostId(null);
     const url = new URL(window.location.href);
+    if (!Object.hasOwn(updates, 'visa')) url.searchParams.set('visa', visaType || 'all');
     Object.entries(updates).forEach(([key, value]) => { if (value) url.searchParams.set(key, value); else url.searchParams.delete(key); });
     window.history.replaceState(null, '', url);
-    setPage(1);
+    setPage(1); setRelated(null);
   }
 
   function selectTag(value: string) { setTag(value); updateQuery({ tag: value }); }
+  function selectVisa(value: string) {
+    if (value === visaType) return;
+    setVisaType(value);
+    updateQuery({ visa: value || 'all' });
+  }
   function selectSort(value: SortMode) {
     if (value === sortMode) return;
     setSortMode(value);
     updateQuery({ sort: value === 'newest' ? '' : value });
   }
   function resetFilters() {
-    setCategory(''); setSearch(''); setVisaType(''); setTag(''); setKind(initialKind); setSortMode('newest'); setOrigin('');
+    setCategory(''); setSearch(''); setVisaType(DEFAULT_VISA); setTag(''); setKind(initialKind); setSortMode('newest'); setOrigin('');
     updateQuery({ q: '', visa: '', tag: '', type: '', sort: '', category: '', origin: '' });
   }
   function goToPage(value: number) {
-    setSelectedPostId(null);
     setPage(value);
     document.getElementById('question-list')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
@@ -173,35 +183,25 @@ export function CommunityHome({ initialKind = '', experience = false }: { initia
   const refreshing = loading && loadedFilterKey === contentFilterKey && questions.length > 0;
   const currentPage = Math.min(page, pageCount);
   const pageQuestions = visibleQuestions.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
-  const selectedPost = pageQuestions.find(question => question.id === selectedPostId) ?? pageQuestions[0];
   const pageNumbers = Array.from({ length: pageCount }, (_, index) => index + 1)
     .filter((value) => value === 1 || value === pageCount || Math.abs(value - currentPage) <= 2);
-  const visaTypes = [...new Set(questions.map((question) => question.visa_type).filter(type => VISA_TYPES.includes(type)))].sort();
-  const filtered = Boolean(origin || category || search || visaType || tag || kind !== initialKind || sortMode !== 'newest');
+  const filtered = Boolean(origin || category || search || visaType !== DEFAULT_VISA || tag || kind !== initialKind || sortMode !== 'newest');
+  const experienceParams = new URLSearchParams({ visa: visaType || 'all' });
+  const experienceHref = `/us/en/experiences?${experienceParams}`;
+  const createExperienceHref = `/experiences/new?${new URLSearchParams({ visa: visaType || DEFAULT_VISA })}`;
   const popularTags = useMemo(() => {
     const counts = new Map<string, number>();
     questions.forEach((question) => question.tags.forEach((name) => counts.set(name, (counts.get(name) ?? 0) + 1)));
     return [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 10);
   }, [questions]);
 
-  // Keep subscriptions stable when older pages are appended. A new subscription
-  // refreshes the feed, which would otherwise replace those pages with page one.
-  const liveTopics = useMemo(() => {
-    if (tag) return tag;
-    const counts = new Map<string, number>();
-    questions.slice(0, initialPageSize).forEach(question => question.tags.forEach(name => counts.set(name, (counts.get(name) ?? 0) + 1)));
-    return [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 5).map(([name]) => name).join('|');
-  }, [tag, questions, initialPageSize]);
+  const liveTopics = tag || popularTags.slice(0, 5).map(([name]) => name).join('|');
   useEffect(() => subscribeLive(liveTopics.split('|').filter(Boolean).map((name) => `discovery:${name}`),
     () => setRevision((value) => value + 1)), [liveTopics, user?.id]);
 
   return (
     <main className="page-shell">
       <ResizablePostLayout mainLabel="Posts" relatedLabel="Community discovery" related={<div id="home-feed-aside" className="feed-discovery min-w-0 space-y-5">
-          {(selectedPost || search || tag) && <div id="feed-related" className="scroll-mt-24">
-            {selectedPost && <p aria-live="polite" className="mb-3 border-l-2 border-teal-800 pl-3 text-sm text-slate-600">Related To <span className="block break-words font-semibold text-slate-900">{selectedPost.title}</span></p>}
-            <RelatedQuestions key={selectedPost?.id ?? `${search}:${tag}`} context={selectedPost ?? { title: search, tags: tag ? [tag] : [] }} />
-          </div>}
           <section className="rounded-xl bg-teal-50 p-4">
             <h2 className="text-thread-title font-semibold text-slate-900 capitalize">Find Your Community</h2><p className="mt-2 text-base leading-6 text-slate-600 capitalize">Connect around a U.S. visa or stage of your journey.</p>
             <Link href="/us/en/explore" className="mt-3 flex items-center justify-between rounded-lg bg-white px-3 py-2.5 text-sm font-semibold text-blue-700 hover:bg-blue-50 capitalize"><span className="inline-flex items-center gap-2 capitalize"><Compass size={17} aria-hidden="true" />Explore Communities</span><ArrowUpRight size={16} aria-hidden="true" /></Link>
@@ -209,12 +209,12 @@ export function CommunityHome({ initialKind = '', experience = false }: { initia
           </section>
           <section className="rounded-xl border border-amber-200 bg-amber-50/60 p-4"><h2 className="text-thread-title font-semibold text-slate-900 capitalize">Member Discussions</h2><p className="mt-2 text-sm leading-6 text-slate-600 capitalize">See questions and experiences shared directly by VisaThreads members.</p><button onClick={() => { setOrigin(origin === 'member' ? '' : 'member'); updateQuery({ origin: origin === 'member' ? '' : 'member' }); }} className="mt-3 text-sm font-semibold text-teal-800 hover:underline capitalize">{origin === 'member' ? 'Show all posts' : 'See member posts'} <ArrowUpRight className="inline" size={13} aria-hidden="true" /></button></section>
           {popularTags.length > 0 && <section className="border-b border-slate-200 px-2 pb-5"><div className="flex items-center gap-2"><Tags size={17} className="shrink-0 text-slate-500" aria-hidden="true" /><h2 className="text-thread-title font-semibold text-slate-900 capitalize">Topics in This Feed</h2></div><div className="mt-3 flex flex-wrap gap-2">{popularTags.map(([name, count]) => <button key={name} onClick={() => selectTag(name)} className="max-w-full break-words rounded bg-blue-50 px-2 py-1.5 text-sm font-medium text-blue-700 hover:bg-blue-100">{topicLabel(name)}<span className="ml-1.5 text-xs text-blue-500">{count}</span></button>)}</div><Link href="/us/en/tags" className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-slate-600 hover:text-blue-700 capitalize">All Tags<ArrowUpRight size={13} aria-hidden="true" /></Link></section>}
-
+          {(related || search || tag || pageQuestions[0]) && <div id="feed-related" className="scroll-mt-24">{related && <div className="mb-2 flex items-start justify-between gap-2 px-2 text-xs text-slate-500"><span className="line-clamp-2">Similar to: {related.title}</span><button onClick={() => setRelated(null)} title="Clear related question selection" aria-label="Clear related question selection" className="shrink-0 rounded p-1 hover:bg-slate-100"><X size={14} /></button></div>}<RelatedQuestions context={related ?? (search || tag ? { title: search, tags: tag ? [tag] : [] } : pageQuestions[0])} /></div>}
         </div>}>
         <div id="home-feed-main" className="min-w-0">
           <header className="feed-heading flex flex-wrap items-center justify-between gap-4">
             <div className="capitalize"><p className="mb-2 text-sm font-semibold text-teal-800 capitalize">Your visa journey, together</p><h1 className="text-2xl font-semibold text-slate-950 sm:text-3xl capitalize">{experience ? 'U.S. Visa Experiences' : initialKind === 'discussion' ? 'U.S. Visa Discussions' : 'U.S. Visa Community'}</h1><p className="mt-2 max-w-2xl text-base leading-6 text-slate-600 capitalize">{experience ? 'First-hand stories selected from existing discussions, alongside experiences shared here. Original dates and replies are preserved. Personal accounts are not verified outcomes or legal advice.' : 'Questions, shared experiences, and practical discussions about U.S. visas.'}</p></div>
-            <Link href={experience ? '/experiences/new' : askHref} className="inline-flex items-center gap-1.5 rounded-full bg-teal-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-teal-800 capitalize"><Plus size={17} aria-hidden="true" />{experience ? 'Share Your Experience' : 'Ask a Question'}</Link>
+            {!experience && <Link href={askHref} className="inline-flex items-center gap-1.5 rounded-full bg-teal-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-teal-800 capitalize"><Plus size={17} aria-hidden="true" />Ask a Question</Link>}
           </header>
 
           <label className="relative my-4 block capitalize">
@@ -224,27 +224,37 @@ export function CommunityHome({ initialKind = '', experience = false }: { initia
 
           {experience && <label className="mb-4 flex flex-wrap items-center gap-2 text-sm">Experience Category<select value={category} onChange={event => { setCategory(event.target.value); updateQuery({ category: event.target.value }); }} className="rounded border px-3 py-2"><option value="" className="capitalize">All Experience Categories</option>{EXPERIENCE_CATEGORIES.map(value => <option key={value} value={value}>{value.replace(/\b\w/g, letter => letter.toUpperCase())}</option>)}</select></label>}
           <section id="question-list" aria-label="Community questions" aria-busy={loading} className="min-w-0 scroll-mt-24">
-            {sortMode === 'sos' && <div className="mb-3 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm leading-6 text-amber-950"><strong>Urgent community questions</strong><p>Replies are not immediate or guaranteed. If someone is in immediate danger in the U.S., call 911.</p><Link href={askHref} className="mt-2 inline-block font-semibold underline">Post an SOS question</Link></div>}
+            {sortMode === 'sos' && !experience && <div className="mb-3 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm leading-6 text-amber-950"><strong>Urgent community questions</strong><p>Replies are not immediate or guaranteed. If someone is in immediate danger in the U.S., call 911.</p><Link href={askHref} className="mt-2 inline-block font-semibold underline">Post an SOS question</Link></div>}
             <div className="feed-controls">
-              <div className="tab-row items-center justify-between">
-                <div className="flex shrink-0 gap-1" aria-label="Sort questions">{SORTS.filter(([value]) => !experience || value !== 'sos').map(([value, label]) => <button key={value} type="button" onClick={() => selectSort(value)} aria-pressed={sortMode === value} className={`feed-sort-button capitalize rounded-lg px-3 py-2 text-sm font-semibold ${sortMode === value ? 'bg-teal-700 text-white' : 'text-slate-600 hover:bg-slate-100'}`}>{label}</button>)}</div>
-                <label className="flex min-w-0 items-center gap-1.5 text-sm text-slate-600"><SlidersHorizontal size={15} aria-hidden="true" /><select aria-label="Visa Type" value={visaType} onChange={(event) => { setVisaType(event.target.value); updateQuery({ visa: event.target.value }); }} className="max-w-[180px] rounded bg-transparent py-2 font-medium focus:outline-blue-600"><option value="" className="capitalize">All U.S. Visa Types</option>{visaTypes.map((type) => <option key={type} value={type}>{type}</option>)}</select></label>
+              <div role="group" aria-label="Filter by visa">
+                <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                  {FEED_VISAS.map((value) => <button key={value || 'all'} type="button" onClick={() => selectVisa(value)} aria-pressed={visaType === value} className={`min-h-11 rounded-full border px-3 py-2 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 ${visaType === value ? 'border-teal-700 bg-teal-50 text-teal-900' : 'border-slate-200 bg-white text-slate-600 hover:border-teal-300 hover:bg-teal-50'}`}>{value.replace(/-/g, '') || 'All visas'}</button>)}
+                  {filtered && <button type="button" onClick={resetFilters} aria-label="Reset filters" className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"><X size={14} aria-hidden="true" />Clear filters</button>}
+                </div>
               </div>
-              <div className="mt-2 flex flex-wrap items-center gap-2 px-1">
+              <div className="mt-3 grid grid-cols-2 items-center gap-1 border-t border-slate-100 pt-3 min-[380px]:grid-cols-3 sm:flex sm:flex-wrap" role="group" aria-label={experience ? 'Sort experiences' : 'Sort questions'}>
+                {SORTS.map(([value, label]) => <button key={value} type="button" onClick={() => selectSort(value)} aria-pressed={sortMode === value} className={`feed-sort-button capitalize rounded-lg px-1 py-2 text-sm font-semibold sm:px-3 ${sortMode === value ? experience ? 'bg-slate-100 text-slate-900 ring-1 ring-inset ring-slate-300' : 'bg-teal-700 text-white' : 'text-slate-600 hover:bg-teal-50 hover:text-teal-900'}`}>{label}</button>)}
+                <Link href={experienceHref} prefetch={false} aria-current={experience ? 'page' : undefined} className={`feed-sort-button inline-flex min-h-11 items-center justify-center rounded-lg px-1 py-2 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 sm:px-3 ${experience ? 'bg-teal-700 text-white hover:bg-teal-800' : 'text-teal-800 hover:bg-teal-700 hover:text-white'}`}>Experience</Link>
+                {experience && <Link href={createExperienceHref} prefetch={false} className="col-span-full inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg bg-teal-700 px-3 py-2 text-sm font-semibold text-white hover:bg-teal-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 sm:ml-auto"><Plus size={16} aria-hidden="true" />Create Experience</Link>}
+              </div>
+              {(experience || initialKind || tag) && <div className="mt-3 flex flex-wrap items-center gap-2">
                 {(experience || initialKind) && <select aria-label="Post source" value={origin} onChange={event => { const value = event.target.value as typeof origin; setOrigin(value); updateQuery({ origin: value }); }} className="max-w-full rounded-lg border border-slate-200 bg-white px-2 py-2 text-sm font-medium text-slate-700"><option value="" className="capitalize">All Posts</option><option value="member" className="capitalize">Member Posts</option><option value="earlier" className="capitalize">Earlier Discussions</option></select>}
                 {!experience && initialKind && <select aria-label="Post type" value={kind} onChange={(event) => { const value = event.target.value as PostKind; setKind(value); updateQuery({ type: value }); }} className="max-w-full rounded border border-slate-200 bg-white px-2 py-1.5 text-sm text-slate-600"><option value="" className="capitalize">All Post Types</option><option value="question" className="capitalize">Questions</option><option value="discussion" className="capitalize">Discussions & experiences</option><option value="promotion" className="capitalize">Promotional posts</option></select>}
                 {tag && <button onClick={() => selectTag('')} className="inline-flex max-w-full items-center gap-1 break-words rounded bg-blue-50 px-2 py-1.5 text-sm font-semibold text-blue-700">{topicLabel(tag)}<X size={13} aria-hidden="true" /><span className="sr-only capitalize">Clear tag</span></button>}
-                {filtered && <button onClick={resetFilters} aria-label="Reset filters" title="Reset filters" className="inline-flex h-8 w-8 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-700"><X size={16} aria-hidden="true" /></button>}
-                <span aria-live="polite" className="ml-auto text-xs text-slate-500">{loading ? refreshing ? 'Updating results…' : 'Loading questions...' : visibleQuestions.length ? `Showing ${(currentPage - 1) * PAGE_SIZE + 1}–${Math.min(currentPage * PAGE_SIZE, visibleQuestions.length)} of ${visibleQuestions.length} loaded` : '0 posts shown'}</span>
-              </div>
+              </div>}
+              <span aria-live="polite" aria-atomic="true" className="sr-only">{loading ? refreshing ? 'Updating results…' : 'Loading questions...' : `${pageQuestions.length} posts on page ${currentPage}`}</span>
               {origin === 'earlier' && <p className="mt-3 border-t border-slate-100 pt-3 text-xs leading-5 text-slate-600 capitalize">Previously published discussions use neutral public aliases. You can reply here, but the original contributor is not a VisaThreads member and cannot receive direct messages.</p>}
             </div>
             {!loading && feedUnavailable && <p className="border-b border-amber-100 bg-amber-50 px-3 py-2 text-xs text-amber-900 capitalize">Some discussions are temporarily unavailable. Please try again later.</p>}
             {error && <div role="alert" className="my-3 rounded-lg bg-rose-50 p-4 text-sm text-rose-800">{error} <button onClick={() => setRevision((value) => value + 1)} className="font-semibold underline capitalize">Retry</button></div>}
             {loading && !refreshing ? <div role="status" aria-label="Loading questions" className="divide-y divide-slate-100">{[1, 2, 3, 4].map((item) => <div key={item} className="space-y-3 py-5"><div className="h-5 w-2/5 animate-pulse rounded bg-slate-100" /><div className="h-6 w-4/5 animate-pulse rounded bg-slate-100" /><div className="h-10 animate-pulse rounded bg-slate-100" /></div>)}</div> : <>
-              {!loading && !error && visibleQuestions.length === 0 && <div className="px-6 py-12 text-center"><Search className="mx-auto text-slate-400" size={28} aria-hidden="true" /><h2 className="mt-3 font-semibold text-slate-900 capitalize">{experience ? 'No matching experiences' : 'No matching questions'}</h2><p className="mt-1 text-sm text-slate-500 capitalize">{experience ? 'Try another filter or share your own first-hand story.' : 'Try another search or sign in to contribute.'}</p><Link href={experience ? '/experiences/new' : askHref} className="mt-4 inline-block text-sm font-semibold text-blue-700 hover:underline capitalize">{experience ? 'Share Your Experience' : 'Ask a Question'}</Link></div>}
-              {pageQuestions.map((question) => <QuestionCard key={question.id} question={question} onTagSelect={selectTag} selected={selectedPost?.id === question.id} onSelect={() => setSelectedPostId(question.id)} />)}
-              {(pageCount > 1 || more) && <nav aria-label="Post pagination" className="tab-row items-center tab-row-centered py-5"><button disabled={currentPage === 1} onClick={() => goToPage(currentPage - 1)} className="rounded-full px-3 py-2 text-sm hover:bg-slate-100 disabled:opacity-40 capitalize">Previous</button>{pageNumbers.map((value, index) => <span key={value} className="inline-flex items-center gap-2">{index > 0 && value > pageNumbers[index - 1] + 1 && <span aria-hidden="true" className="capitalize">...</span>}<button aria-label={`Page ${value}`} aria-current={currentPage === value ? 'page' : undefined} onClick={() => goToPage(value)} className={`min-w-9 rounded-full px-3 py-2 text-sm ${currentPage === value ? 'bg-blue-700 text-white' : 'hover:bg-slate-100'}`}>{value}</button></span>)}<button disabled={loading || loadingOlder || (currentPage === pageCount && !more)} onClick={() => currentPage < pageCount ? goToPage(currentPage + 1) : void loadOlder()} className="rounded-full px-3 py-2 text-sm hover:bg-slate-100 disabled:opacity-40 capitalize">{loadingOlder ? 'Loading…' : 'Next'}</button></nav>}
+              {!loading && !error && visibleQuestions.length === 0 && <div className="px-6 py-12 text-center"><Search className="mx-auto text-slate-400" size={28} aria-hidden="true" /><h2 className="mt-3 font-semibold text-slate-900">{visaType ? `No matching ${visaType} ${experience ? 'experiences' : 'posts'}` : experience ? 'No matching experiences' : 'No matching questions'}</h2><p className="mt-1 text-sm text-slate-500">{visaType ? 'Try another visa or clear the filters.' : more ? 'Load more posts or adjust your filters.' : experience ? 'Try another filter or share your own first-hand story.' : 'Try another search or sign in to contribute.'}</p><Link href={experience ? createExperienceHref : askHref} className="mt-4 inline-block text-sm font-semibold text-blue-700 hover:underline capitalize">{experience ? 'Create Experience' : 'Ask a Question'}</Link></div>}
+              {pageQuestions.map((question) => <QuestionCard key={question.id} question={question} onTagSelect={selectTag} onRelated={(value) => { setRelated(value); document.getElementById('feed-related')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }} />)}
+              {pageCount > 1 && <div className="border-t border-slate-100 py-4">
+                {pageQuestions.length > 0 && <p className="mb-2 text-center text-xs tabular-nums text-slate-500">{`Posts ${(currentPage - 1) * PAGE_SIZE + 1}–${Math.min(currentPage * PAGE_SIZE, visibleQuestions.length)}`}</p>}
+              <nav aria-label="Post pagination" className="tab-row items-center tab-row-centered"><button disabled={currentPage === 1} onClick={() => goToPage(currentPage - 1)} className="rounded-full px-3 py-2 text-sm hover:bg-slate-100 disabled:opacity-40 capitalize">Previous</button>{pageNumbers.map((value, index) => <span key={value} className="inline-flex items-center gap-2">{index > 0 && value > pageNumbers[index - 1] + 1 && <span aria-hidden="true" className="capitalize">...</span>}<button aria-label={`Page ${value}`} aria-current={currentPage === value ? 'page' : undefined} onClick={() => goToPage(value)} className={`min-w-11 rounded-full px-3 py-2 text-sm ${currentPage === value ? 'bg-teal-700 font-semibold text-white' : 'text-slate-600 hover:bg-slate-100'}`}>{value}</button></span>)}<button disabled={currentPage === pageCount} onClick={() => goToPage(currentPage + 1)} className="rounded-full px-3 py-2 text-sm hover:bg-slate-100 disabled:opacity-40 capitalize">Next</button></nav>
+              </div>}
+              {more && <div className="py-4 text-center capitalize"><button onClick={() => void loadOlder()} disabled={loadingOlder} className="rounded-full border border-slate-300 px-5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-100 disabled:opacity-50 capitalize">{loadingOlder ? 'Loading...' : 'Load more questions'}</button></div>}
             </>}
           </section>
         </div>

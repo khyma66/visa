@@ -9,7 +9,7 @@ import { isImportedPost, topicLabel } from '@/lib/post-presentation';
 import { FormEvent, useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
-import { Check, CheckCircle2, Ellipsis, GitFork, MessageCircle } from 'lucide-react';
+import { Check, CheckCircle2, MessageCircle } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
 import {
   acceptAnswer, createAnswer, getAnswerPage, getDiscussionContext, getQuestion, sortAnswers,
@@ -29,6 +29,7 @@ import { PostViews } from './PostViews';
 import {VoteControls} from './VoteControls';
 import {ActionPopover} from './ActionPopover';
 import {PostShare} from './PostShare';
+import {Ellipsis} from 'lucide-react';
 import { AuthorIdentity } from './AuthorIdentity';
 
 function Author({ id, memberId, username, seed, createdAt, sourceOnly = false }: { id: string; memberId: string | null; username: string; seed: string; createdAt: string; sourceOnly?: boolean }) {
@@ -155,7 +156,7 @@ export function QuestionDetail({ initialQuestion = null, initialAnswers = [] }: 
             {experience && <p className="mb-3 text-sm font-bold text-orange-800"><Link href="/us/en/experiences" className="underline capitalize">Experience</Link> · {question.experience_category}</p>}
             <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-blue-800"><PostOriginBadge post={question} /></div>
             <h1 className="mt-4 text-4xl font-semibold leading-tight text-slate-950">{question.title}</h1>
-            <div className="mt-4 flex flex-wrap items-center gap-4 text-xs text-slate-500 capitalize"><time dateTime={question.created_at} title={new Date(question.created_at).toUTCString()}>Posted {formatDistanceToNow(new Date(question.created_at), { addSuffix: true })} · {new Date(question.created_at).toISOString().slice(0,10)}</time><EditedLabel at={question.edited_at}/><PostViews key={question.id} postId={question.id} record/></div>
+            <div className="mt-4 flex flex-wrap items-center gap-4 text-xs text-slate-500 capitalize"><time dateTime={question.created_at} title={new Date(question.created_at).toUTCString()}>Posted {formatDistanceToNow(new Date(question.created_at), { addSuffix: true })} · {new Date(question.created_at).toISOString().slice(0,10)}</time>{imported&&<span title="Original reactions on the source site">{question.vote_score} original reactions</span>}<EditedLabel at={question.edited_at}/><PostViews key={question.id} postId={question.id} record/></div>
           </section>
           <article className="flex flex-wrap gap-3 py-8 sm:gap-5">
             <div className="min-w-0 flex-1">
@@ -164,10 +165,9 @@ export function QuestionDetail({ initialQuestion = null, initialAnswers = [] }: 
               <div className="mt-7 flex flex-wrap items-end justify-between gap-4">
                 <Author id={question.id} memberId={question.author_id} username={question.author_username} seed={question.author_avatar_seed} createdAt={question.created_at} sourceOnly={imported} />
               </div>
-              <div className="feed-post-toolbar post-toolbar mt-4">
+              <div className="post-toolbar mt-4">
                 <VoteControls key={`${question.id}:${user?.id}`} id={question.id} kind={imported?'archive_question':'question'} score={imported?0:question.vote_score} authorId={question.author_id} path={threadPath}/>
-                <Link href={`${threadPath}#reply`} onClick={()=>document.getElementById('reply-body')?.focus()} className="post-reply-action" title="Reply to this post" aria-label={`${question.answer_count} ${question.answer_count===1?'reply':'replies'}`}><MessageCircle size={17} aria-hidden="true"/><span className="post-reply-copy">{question.answer_count} {question.answer_count===1?'reply':'replies'}</span><span className="mobile-action-label" aria-hidden="true">{question.answer_count}</span></Link>
-                <Link href="#related-posts" title="Related posts" aria-label={`Related posts for ${question.title}`} className="post-related-action"><GitFork size={14} aria-hidden="true"/><span className="mobile-action-label" aria-hidden="true">Related</span></Link>
+                <Link href={`${threadPath}#reply`} onClick={()=>document.getElementById('reply-body')?.focus()} className="post-reply-action" title="Reply to this post"><MessageCircle size={17} aria-hidden="true"/>{question.answer_count} {question.answer_count===1?'reply':'replies'}</Link>
                 <PostActions content={question} onChanged={deleted=>{if(deleted)window.location.assign('/us/en');else void load();}} postId={question.id} path={threadPath} imported={imported}/>
               </div>
             </div>
@@ -185,7 +185,7 @@ export function QuestionDetail({ initialQuestion = null, initialAnswers = [] }: 
                 return (
                 <article key={answer.id} id={`answer-${answer.id}`} className={`flex scroll-mt-24 gap-3 py-8 sm:gap-5 ${answer.is_accepted ? 'rounded-xl bg-emerald-50/50 px-3' : ''}`}>
                   <div className="min-w-0 flex-1">
-                    {sourceOnly && <div className="mb-3 flex flex-wrap items-center gap-2 text-xs text-slate-500"><PostOriginBadge post={answer} /></div>}
+                    {sourceOnly && <div className="mb-3 flex flex-wrap items-center gap-2 text-xs text-slate-500"><PostOriginBadge post={answer} /><span title="Original reactions on the source site">{answer.vote_score} original reactions</span></div>}
                     {answer.is_accepted && <p className="mb-3 flex items-center gap-2 text-sm font-bold text-emerald-700 capitalize"><CheckCircle2 size={17} /> Accepted by the question author</p>}
                     <div className="max-w-prose whitespace-pre-wrap text-lg leading-relaxed text-slate-800">{answer.body}</div>
 

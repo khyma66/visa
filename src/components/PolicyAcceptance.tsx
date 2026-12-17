@@ -25,7 +25,8 @@ export function PolicyAcceptance({ children }: { children: React.ReactNode }) {
       .catch(() => { if (active) setStatus('error'); });
     return () => { active = false; };
   }, [user?.id, demoMode, retry]);
-  const exempt = ['/login', '/signup', '/account', '/privacy', '/terms', '/cookies', '/privacy-choices', '/contact', '/community-safety', '/countries', '/us', '/account/recovery', '/account/update-password', '/feedback', '/feedback/privacy', '/owner/feedback'].includes(path);
+  const exempt = ['/login', '/signup', '/account', '/privacy', '/terms', '/cookies', '/privacy-choices', '/contact', '/community-safety', '/countries', '/us', '/account/recovery', '/account/update-password', '/feedback', '/feedback/privacy', '/owner/feedback'].includes(path)
+    || (path === '/us/en/assistant' && process.env.NEXT_PUBLIC_DEPLOYMENT_TARGET === 'development-sandbox');
   // Keep already-rendered content in place while checking the saved receipt.
   // Write permissions are independently enforced in the database.
   if (!user || demoMode || exempt || path === '/admin' || path.startsWith('/admin/') || path.startsWith('/privacy/') || status === 'accepted' || status === 'loading') return <>{children}</>;
