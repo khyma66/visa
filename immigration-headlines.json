@@ -1,18 +1,48 @@
 {
-  "source": "USCIS Newsroom",
-  "retrievedAt": "2026-12-24T19:36:35.116Z",
+  "source": "GDELT Project",
+  "retrievedAt": "2026-12-25T19:23:43.210Z",
   "articles": [
     {
-      "title": "USCIS Updated Guidance on Address Reporting Requirements",
-      "url": "https://www.uscis.gov/newsroom/alerts/uscis-updated-guidance-on-address-reporting-requirements",
-      "publisher": "USCIS",
-      "publishedAt": "2026-12-09T14:45:00Z"
+      "title": "Antigua seeks removal of US visa restrictions",
+      "url": "https://barbadostoday.bb/2026/12/24/antigua-seeks-removal-of-us-visa-restrictions/",
+      "publisher": "barbadostoday.bb",
+      "publishedAt": "2026-12-24T16:45:00Z"
     },
     {
-      "title": "USCIS Adjusts EB-5 Fees to Cover Program Costs and Strengthen Integrity Measures",
-      "url": "https://www.uscis.gov/newsroom/alerts/uscis-adjusts-eb-5-fees-to-cover-program-costs-and-strengthen-integrity-measures",
-      "publisher": "USCIS",
-      "publishedAt": "2026-09-29T13:29:41Z"
+      "title": "Somali refugees offered $3 , 000 and a flight to leave US by Feb . 15 or face deportation",
+      "url": "https://wpde.com/news/nation-world/somali-refugees-offered-3000-and-a-flight-to-leave-us-by-feb-15-or-face-deportation-markwayne-mullin-ice",
+      "publisher": "wpde.com",
+      "publishedAt": "2026-12-24T01:15:00Z"
+    },
+    {
+      "title": "Somali refugees offered $3 , 000 and a flight to leave US by Feb . 15 or face deportation",
+      "url": "https://wwmt.com/news/nation-world/somali-refugees-offered-3000-and-a-flight-to-leave-us-by-feb-15-or-face-deportation-markwayne-mullin-ice",
+      "publisher": "wwmt.com",
+      "publishedAt": "2026-12-24T01:15:00Z"
+    },
+    {
+      "title": "Somali refugees offered $3 , 000 and a flight to leave US by Feb . 15 or face deportation",
+      "url": "https://foxbaltimore.com/news/nation-world/somali-refugees-offered-3000-and-a-flight-to-leave-us-by-feb-15-or-face-deportation-markwayne-mullin-ice",
+      "publisher": "foxbaltimore.com",
+      "publishedAt": "2026-12-24T01:15:00Z"
+    },
+    {
+      "title": "Somali refugees offered $3 , 000 and a flight to leave US by Feb . 15 or face deportation",
+      "url": "https://fox8tv.com/news/nation-world/somali-refugees-offered-3000-and-a-flight-to-leave-us-by-feb-15-or-face-deportation-markwayne-mullin-ice",
+      "publisher": "fox8tv.com",
+      "publishedAt": "2026-12-24T01:15:00Z"
+    },
+    {
+      "title": "Somali refugees offered $3 , 000 and a flight to leave US by Feb . 15 or face deportation",
+      "url": "https://krcgtv.com/news/nation-world/somali-refugees-offered-3000-and-a-flight-to-leave-us-by-feb-15-or-face-deportation-markwayne-mullin-ice",
+      "publisher": "krcgtv.com",
+      "publishedAt": "2026-12-24T01:15:00Z"
+    },
+    {
+      "title": "Somali refugees offered $3 , 000 and a flight to leave US by Feb . 15 or face deportation",
+      "url": "https://ktxs.com/news/nation-world/somali-refugees-offered-3000-and-a-flight-to-leave-us-by-feb-15-or-face-deportation-markwayne-mullin-ice",
+      "publisher": "ktxs.com",
+      "publishedAt": "2026-12-24T01:15:00Z"
     }
   ]
 }
