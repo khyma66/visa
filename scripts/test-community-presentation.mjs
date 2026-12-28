@@ -152,7 +152,7 @@ test('experience feed excludes questions, includes Other, and defaults to newest
   const newer={...older,id:'newer',title:'A newer visa experience',created_at:'2026-10-01T00:00:00Z'};
   const html=render(CommunityHome,{experience:true},{values:{0:[older,native,newer],4:false}});
   assert(html.includes('Create Experience')); assert(html.includes('/experiences/new'));
-  assert(html.includes('All Experience Categories')); assert(html.includes('Other</option>'));
+  assert(html.includes('All Categories')); assert(html.includes('Other</option>'));
   assert(html.indexOf('/experiences/newer') < html.indexOf('/experiences/older'));
   assert(!html.includes(`/questions/${native.id}`));
   assert.match(html,/aria-pressed="true"[^>]*>New/);

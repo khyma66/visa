@@ -6,6 +6,7 @@ import { Bell, BookOpen, Compass, Home, MessageCircle, Newspaper, NotebookPen, P
 import { useAuth } from './AuthProvider';
 import { useOwnerAccess } from './OwnerAccessProvider';
 import { AdminNavigation } from './AdminNavigation';
+import { experienceFeedHref } from '@/lib/post-categories';
 
 export function CommunityNavigation({ mobile = false, onNavigate }: { mobile?: boolean; onNavigate?: () => void }) {
   const pathname = usePathname();
@@ -24,14 +25,13 @@ export function CommunityNavigation({ mobile = false, onNavigate }: { mobile?: b
       { href: '/us/en?sort=score', label: 'Popular', icon: TrendingUp, active: popular },
       { href: '/us/en/explore', label: 'Explore Communities', icon: Compass },
       { href: '/us/en/news', label: 'News', icon: Newspaper },
-      { href: '/us/en/experiences', label: 'Experience', icon: NotebookPen },
+      { href: experienceFeedHref(params.get('visa')), label: 'Experience', icon: NotebookPen, active: pathname === '/us/en/experiences' || pathname === '/experiences' },
       { href: '/us/en/tags', label: 'Tags', icon: Tags },
     ] },
     { name: 'Your Communities', links: [
       { href: '/my-communities', label: 'My Communities', icon: Users },
       { href: '/notifications', label: 'Notifications', icon: Bell },
       { href: '/messages', label: 'Messages', icon: MessageCircle },
-      { href: '/communities/new', label: 'Start a Community', icon: Plus },
     ] },
   ];
   return <nav aria-label={mobile ? 'Mobile navigation' : 'Main navigation'} className="community-navigation capitalize">

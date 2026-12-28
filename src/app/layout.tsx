@@ -54,7 +54,7 @@ export default function RootLayout({
           <div className="app-layout">
           <aside className="desktop-sidebar"><Suspense><CommunityNavigation /></Suspense></aside>
           <div className="app-content">
-          <CommunityAddonsNavigation />
+          <Suspense><CommunityAddonsNavigation /></Suspense>
           <div id="main-content" tabIndex={-1}><PolicyAcceptance>{children}</PolicyAcceptance></div>
           <footer className="site-shell border-t border-slate-200 bg-white py-6 text-xs leading-6 text-slate-500 site-footer">
             <p className="mb-2 font-semibold text-slate-700">U.S. visa questions, shared experiences, and helpful resources.</p>

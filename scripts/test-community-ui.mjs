@@ -617,7 +617,7 @@ test('Explore guest can browse groups and Join leads to login with the correct r
     h.render(ExploreCommunities); await h.settle();
     assert.match(textOf(h.tree), /H1B careers/);
     const destinations = nodes(h.tree).map((n) => n.props?.href).filter(Boolean);
-    assert(destinations.includes('/communities/new') || destinations.includes('/login?next=%2Fcommunities%2Fnew'));
+    assert(!destinations.some(href => href.includes('communities%2Fnew') || href.includes('/communities/new')), 'Create lives only inside the Community tab');
     assert(destinations.includes('/us/en/news')); assert(destinations.includes('/us/en/tags')); assert(destinations.includes('/us/en/c/h1b-careers'));
     buttonLabel(h, 'Join H1B careers').props.onClick();
     assert.deepEqual(h.pushes, ['/login?next=%2Fus%2Fen%2Fc%2Fh1b-careers']);
@@ -672,6 +672,8 @@ test('Explore My Communities uses active memberships and the empty state returns
   try {
     h.render(ExploreCommunities); await h.settle();
     byText(h, 'button', 'My Communities').props.onClick(); h.render(); await h.settle();
+    assert.deepEqual(h.pushes, ['/my-communities'], 'The site tab follows the open section');
+    assert(nodes(h.tree).some(n => n.props?.href === '/communities/new'), 'Community tab offers Create');
     assert.match(textOf(h.tree), /Find your first community/);
     assert.equal(h.calls.filter((c) => c.name === 'listMyCommunitiesPage').length, 1);
     byText(h, 'button', 'Explore all communities').props.onClick(); h.render(); await h.settle();

@@ -192,6 +192,7 @@ const { PrivateContactPhone } = await import(await compile('../src/components/Pr
 }));
 const { PasswordRecovery } = await import(await compile('../src/components/PasswordRecovery.tsx'));
 dependencies['./FeedbackLauncher'] = dataUrl('export const FeedbackLauncher=()=>null,OwnerFeedbackLink=()=>null;');
+dependencies['@/lib/post-categories'] = await compile('../src/lib/post-categories.ts');
 dependencies['./CommunityNavigation'] = await compile('../src/components/CommunityNavigation.tsx');
 const { CommunityNavigation } = await import(dependencies['./CommunityNavigation']);
 const { SiteHeader } = await import(await compile('../src/components/SiteHeader.tsx'));
@@ -273,9 +274,10 @@ test('shared navigation retains working community, feed, tags and messaging dest
   try {
     h.render(CommunityNavigation, {});
     const hrefs = nodes(h.tree).map(n => n.props?.href).filter(Boolean);
-    for (const href of ['/us/en', '/us/en?sort=score', '/us/en/explore', '/us/en/news', '/us/en/tags', '/messages', '/my-communities', '/communities/new']) {
+    for (const href of ['/us/en', '/us/en?sort=score', '/us/en/explore', '/us/en/news', '/us/en/tags', '/us/en/experiences', '/messages', '/my-communities']) {
       assert(hrefs.includes(href), `Missing navigation to ${href}`);
     }
+    assert(!hrefs.includes('/communities/new'), 'Create lives only inside the Community tab');
     assert.equal(nodes(h.tree).find(n => n.type === 'nav').props['aria-label'], 'Main navigation');
     h.render(CommunityNavigation, { mobile: true });
     assert.equal(nodes(h.tree).find(n => n.type === 'nav').props['aria-label'], 'Mobile navigation');

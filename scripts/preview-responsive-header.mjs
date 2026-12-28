@@ -37,6 +37,7 @@ async function load(name) {
   dependencies[`./${name}`] = moduleUrl(code);
   return import(dependencies[`./${name}`]);
 }
+dependencies['@/lib/post-categories'] = moduleUrl(ts.transpileModule(await readFile(new URL('src/lib/post-categories.ts', root), 'utf8'), { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ES2022 } }).outputText);
 for (const name of ['Avatar', 'CommunityNavigation', 'FeedbackLauncher', 'NotificationLinks']) await load(name);
 const { SiteHeader } = await load('SiteHeader');
 const css = (await postcss([tailwindcss(config)]).process(await readFile(new URL('src/styles/globals.css', root), 'utf8'), { from: new URL('src/styles/globals.css', root).pathname })).css;

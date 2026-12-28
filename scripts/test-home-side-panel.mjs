@@ -253,8 +253,9 @@ test('home fills the viewport: title-only header, compact filters below it, scro
   assert.match(home, /<main className="page-shell home-workspace">/);
   assert.match(home, /<ResizablePostLayout fill className="home-fit min-h-0 flex-1"/);
   assert.doesNotMatch(header, /<p /, 'No description under the title');
-  for (const control of ['Search visa questions', 'aria-label="Experience category"', 'aria-label="Post source"', 'aria-label="Filter by visa"', '>Experience</Link>'])
+  for (const control of ['Search visa questions', 'aria-label="Experience category"', 'aria-label="Post source"', 'aria-label="Filter by visa"'])
     assert(header.indexOf(control) > header.indexOf('feed-toolbar'), `${control} sits in the filters below the title`);
+  assert.doesNotMatch(header, />Experience<\/Link>/, 'Experience is a site tab, not a feed filter');
   assert.match(header, /lg:inline-flex"><span className="sr-only">Sort<\/span><select/, 'Desktop uses one compact sort control');
   assert.match(header, /aria-label=\{experience \? 'Sort experiences' : 'Sort questions'\} className="flex items-center gap-1 overflow-x-auto overscroll-x-contain \[scrollbar-width:none\] lg:hidden"/, 'Phones keep sort buttons in one scrolling row');
   assert.match(home, /id="question-list" aria-label="Community questions" aria-busy=\{loading\} className="mt-1\.5 min-w-0 lg:mt-1 scroll-mt-24 lg:min-h-0 lg:flex-1 lg:overflow-y-auto/, 'Only the posts scroll on desktop');

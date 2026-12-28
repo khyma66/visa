@@ -1,29 +1,27 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { Compass, Newspaper, Plus, Users } from 'lucide-react';
+import { usePathname, useSearchParams } from 'next/navigation';
+import { Compass, Newspaper, NotebookPen, Users } from 'lucide-react';
+import { experienceFeedHref } from '@/lib/post-categories';
 import { useOwnerAccess } from './OwnerAccessProvider';
 
-/** Add beside the existing header; never replace the host application's navigation. */
+/** Phone and tablet tabs; the desktop sidebar carries the same destinations. */
 export function CommunityAddonsNavigation() {
   const pathname = usePathname();
+  const params = useSearchParams();
   const { status } = useOwnerAccess();
   if (status === 'owner') return null;
-  const links = [
-    ['/us/en/explore', 'Explore Communities', Compass, 'Explore'],
-    ['/my-communities', 'My Communities', Users, 'Communities'],
-    ['/us/en/news', 'News', Newspaper, 'News'],
-    ['/communities/new', 'Start a Community', Plus, 'Create'],
-  ] as const;
+  const tabs = [
+    { href: '/us/en/explore', label: 'Explore', icon: Compass, active: pathname === '/us/en/explore' },
+    { href: experienceFeedHref(params.get('visa')), label: 'Experience', icon: NotebookPen, active: /^(?:\/us\/en)?\/experiences(?:\/|$)/.test(pathname) },
+    { href: '/my-communities', label: 'Community', icon: Users, active: pathname === '/my-communities' || pathname === '/communities/new' || pathname.startsWith('/us/en/c/') },
+    { href: '/us/en/news', label: 'News', icon: Newspaper, active: pathname === '/us/en/news' },
+  ];
   return <div className="community-shortcuts">
-    <nav aria-label="Community tools" className="tab-row items-center px-4 py-2">
-      {links.map(([href, label, Icon, shortLabel]) => <Link key={href} href={href} aria-label={label}
-        aria-current={pathname === href ? 'page' : undefined}
-        className={`inline-flex min-h-11 items-center rounded-full border px-4 py-2 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 ${href === '/communities/new'
-          ? 'border-blue-700 bg-blue-700 text-white hover:bg-blue-800'
-          : pathname === href ? 'border-blue-200 bg-blue-50 text-blue-900' : 'border-slate-200 text-slate-700 hover:bg-slate-50'}`}>
-        <Icon size={16} className="mr-2 shrink-0" aria-hidden="true"/><span className="sm:hidden">{shortLabel}</span><span className="hidden sm:inline">{label}</span>
+    <nav aria-label="Community tools" className="community-tabs">
+      {tabs.map(({ href, label, icon: Icon, active }) => <Link key={label} href={href} prefetch={false} aria-current={active ? 'page' : undefined} className="community-tab">
+        <Icon size={18} aria-hidden="true"/><span>{label}</span>
       </Link>)}
     </nav>
   </div>;

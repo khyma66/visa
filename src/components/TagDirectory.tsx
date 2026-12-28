@@ -89,7 +89,7 @@ export function TagDirectory() {
   }
 
   return <main className="page-shell">
-    <Link href="/us/en" className="text-sm text-blue-700 hover:underline capitalize">← All questions</Link>
+    <Link href="/us/en" className="inline-flex min-h-11 items-center text-sm text-blue-700 hover:underline capitalize">← All questions</Link>
     <div className="mt-5 flex items-center gap-3"><Tags className="text-orange-600" /><h1 className="text-2xl font-semibold sm:text-3xl capitalize">Tags</h1></div>
     <p className="mt-3 max-w-2xl text-base leading-6 text-slate-600">Find your topic, explore similar experiences, and join the discussion. Choose a tag to see matching questions and posts.</p>
     <div className="my-6 flex flex-wrap items-center gap-3">

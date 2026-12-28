@@ -1,6 +1,12 @@
 export const VISA_TYPES = ['H-1B', 'H-4', 'H-4 / EAD', 'B1/B2', 'F-1 / OPT', 'Family / spouse', 'General', 'Other'];
 export const EXPERIENCE_CATEGORIES = ['Visa interview', 'Application & documents', 'Approval & timeline', 'Refusal & reapplication', 'Renewal & extension', 'Travel & arrival', 'Other'];
 
+/** The Experience feed, keeping only the visa being viewed: question-only
+    filters such as SOS or unanswered would hide every story. */
+export function experienceFeedHref(visa: string | null): string {
+  return visa ? `/us/en/experiences?${new URLSearchParams({ visa })}` : '/us/en/experiences';
+}
+
 // Ordered: the most specific status wins (an H-4 EAD question also mentions H-4;
 // a STEM OPT question that mentions an H-1B petition is still a student question
 // when the student status is the subject).
