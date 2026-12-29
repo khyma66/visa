@@ -490,7 +490,7 @@ test('F1 is the first-request default on both feeds; All visas persists and sear
   }
 });
 
-test('each visa scopes all five sorts before Experience navigation on both feeds', async () => {
+test('each visa scopes all five sorts on both feeds and Create Experience keeps the visa', async () => {
   for (const experience of [false,true]) for(const visa of ['H1B','H-4','H-4 / EAD','B1/B2','F-1 / OPT','Family / spouse','General','Other']) {
     const h=new Harness(`?visa=${encodeURIComponent(visa)}`);
     h.getPage=async()=>({questions:[question('matching',{visa_type:visa,post_kind:experience?'experience':'question',tags:['sos']}),question('unrelated',{visa_type:'unrelated'})],more:false});
@@ -505,12 +505,6 @@ test('each visa scopes all five sorts before Experience navigation on both feeds
         assert.equal(h.calls.at(-1).tag,label==='SOS'?'sos':'');
         assert.deepEqual(ids(h),['matching']);
       }
-      const link=nodes(h.tree).find(n=>textOf(n).trim()==='Experience'&&n.props?.href);
-      assert(link);const url=new URL(link.props.href,'https://visa.test');
-      assert.equal(url.pathname,'/us/en/experiences');assert.equal(url.searchParams.get('visa'),visa);
-      assert.deepEqual([...url.searchParams.keys()],['visa'],'Experience starts with this visa only, without stale search, tag or SOS filters');
-      assert(!nodes(link).some(n=>n.props?.size),'Experience navigation has no arrow icon');
-      assert.equal(link.props['aria-current'],experience?'page':undefined);
       if(experience) {
         const create=nodes(h.tree).filter(n=>n.props?.href&&textOf(n).includes('Create Experience'));
         assert(create.length>0);
@@ -524,19 +518,13 @@ test('each visa scopes all five sorts before Experience navigation on both feeds
   }
 });
 
-test('the selected sort is green on both feeds; Experience shows the current view without fixed green', async () => {
+test('the selected sort is green on both feeds; Experience is a top-level tab, not a feed link', async () => {
   for(const experience of [false,true]) {
     const h=new Harness('');
     try {
       h.render({experience});await h.settle();
-      const link=nodes(h.tree).find(n=>textOf(n).trim()==='Experience'&&n.props?.href);
-      assert(link);assert.match(link.props.className,/feed-sort-button/);
-      assert.equal(link.props.prefetch,false,'Hover must not trigger navigation or data loading');
+      assert(!nodes(h.tree).some(n=>textOf(n).trim()==='Experience'&&n.props?.href),'The feed toolbar no longer carries an Experience link');
       if(experience) {
-        // Current view: a light marker with its own hover, never the solid selected green.
-        assert.match(link.props.className,/bg-teal-50 text-teal-900 ring-1 ring-inset ring-teal-600 hover:bg-teal-100/);
-        assert.doesNotMatch(link.props.className,/(?:^| )bg-teal-700(?: |$)/);
-        // Solid green follows the selected sort as it changes.
         for(const label of ['New','Top','Active','Unanswered','SOS']) {
           button(h,label).props.onClick();h.render();await h.settle();
           assert.equal(button(h,label).props['aria-pressed'],true);
@@ -548,9 +536,6 @@ test('the selected sort is green on both feeds; Experience shows the current vie
         assert.equal(h.calls.at(-1).experience,true);
       } else {
         assert.match(button(h,'New').props.className,/(?:^| )bg-teal-700(?: |$)/);
-        // Not the current view: same look and hover as the other tabs, never green.
-        assert.match(link.props.className,/text-slate-600 hover:bg-teal-50 hover:text-teal-900/);
-        assert.doesNotMatch(link.props.className,/(?:^| )(?:hover:)?(?:bg-teal-700|text-teal-800)(?: |$)/);
       }
     }finally{h.close();}
   }

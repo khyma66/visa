@@ -12,7 +12,7 @@ export function LicensedStory({ article, lead = false }: { article: LicensedNews
         <h3 className="text-thread-title font-semibold text-slate-950"><a href={article.url} target="_blank" rel="noopener noreferrer" className="hover:text-teal-800 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-700">{article.title}<span className="sr-only"> (opens in a new tab)</span></a></h3>
         <p className="mt-3 line-clamp-3 text-base leading-7 text-slate-600">{article.excerpt}</p>
         <p className="mt-3 text-xs leading-5 text-slate-500">By {article.author}, <a href="https://www.texastribune.org/" target="_blank" rel="noopener noreferrer" className="underline">The Texas Tribune</a></p>
-        <a href={article.url} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-teal-800 hover:underline">Read the full story <span aria-hidden="true">↗</span></a>
+        <a href={article.url} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-teal-800 hover:underline">Read the full story <span aria-hidden="true">↗</span></a>
       </div>
       {photo && <figure className="news-story-media">
           <img src={`/api/news-photo/${photo.id}`} alt={photo.caption} width={photo.width} height={photo.height} loading={lead ? 'eager' : 'lazy'} fetchPriority={lead ? 'high' : 'auto'} decoding="async" onError={() => setImageFailed(true)} className="aspect-[4/3] w-full rounded-lg object-cover" />
