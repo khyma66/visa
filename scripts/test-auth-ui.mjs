@@ -273,9 +273,10 @@ test('shared navigation retains working community, feed, tags and messaging dest
   try {
     h.render(CommunityNavigation, {});
     const hrefs = nodes(h.tree).map(n => n.props?.href).filter(Boolean);
-    for (const href of ['/us/en', '/us/en?sort=score', '/us/en/explore', '/us/en/news', '/us/en/tags', '/messages', '/my-communities', '/communities/new']) {
+    for (const href of ['/us/en', '/us/en?sort=score', '/us/en/explore', '/us/en/news', '/us/en/tags', '/messages', '/my-communities', '/us/en/experiences']) {
       assert(hrefs.includes(href), `Missing navigation to ${href}`);
     }
+    assert(!hrefs.includes('/communities/new'), 'Creating a community lives inside the Community tab, not global navigation');
     assert.equal(nodes(h.tree).find(n => n.type === 'nav').props['aria-label'], 'Main navigation');
     h.render(CommunityNavigation, { mobile: true });
     assert.equal(nodes(h.tree).find(n => n.type === 'nav').props['aria-label'], 'Mobile navigation');

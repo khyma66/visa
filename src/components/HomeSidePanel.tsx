@@ -33,7 +33,7 @@ export function HomeSidePanel({ visaType = '', children }: { visaType?: string; 
     <section aria-label="Groups and experiences" className={`${styles.top} min-w-0`}>
       <div role="tablist" aria-label="Groups and experiences" onKeyDown={keys} className="flex gap-1 border-b border-slate-200 pb-1">
         {SEGMENTS.map(([value, label]) => <button key={value} id={`home-tab-${value}`} type="button" role="tab" aria-selected={segment === value} aria-controls={`home-panel-${value}`} tabIndex={segment === value ? 0 : -1} onClick={() => setSegment(value)}
-          className={`min-h-9 rounded-lg px-3 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-700 ${segment === value ? 'bg-teal-50 text-teal-900' : 'text-slate-600 hover:bg-slate-50'}`}>{label}</button>)}
+          className={`min-h-11 rounded-lg px-3 text-sm font-semibold lg:min-h-9 focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-700 ${segment === value ? 'bg-teal-50 text-teal-900' : 'text-slate-600 hover:bg-slate-50'}`}>{label}</button>)}
       </div>
       <div id="home-panel-groups" role="tabpanel" aria-labelledby="home-tab-groups" hidden={segment !== 'groups'} className={`${styles.body} min-h-0`}>
         <VisaGroups visaType={visaType} />
