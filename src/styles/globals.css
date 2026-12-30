@@ -153,7 +153,11 @@
   .feed-heading { border: 1px solid #d9e8e5; border-radius: 16px; background: linear-gradient(115deg, #effaf6, #f2f7ff); padding: 22px; }
   .feed-controls { margin-top: 16px; border: 1px solid #e2e8f0; border-radius: 14px; background: #fff; padding: 12px 14px; }
   /* Sort feedback is immediate and never depends on a hover-triggered request. */
-  .feed-sort-button { min-height: 44px; font-size: var(--type-body); font-weight: 600; line-height: 1.5; letter-spacing: normal; cursor: pointer; transition: none; }
+  .feed-sort-button { min-height: 32px; font-size: 0.8125rem; font-weight: 600; line-height: 1.25; letter-spacing: normal; cursor: pointer; transition: none; }
+  /* Compact visa and sort chips: one swipeable row each, no visible scrollbar. */
+  .feed-chip { min-height: 32px; font-size: 0.8125rem; line-height: 1.25; }
+  .feed-scroll-row { scroll-padding-inline: 8px; padding-bottom: 1px; }
+  .feed-scroll-row::-webkit-scrollbar { display: none; }
   .feed-sort-button:focus-visible { outline: 2px solid #0f766e; outline-offset: 2px; }
 }
 
