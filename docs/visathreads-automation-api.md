@@ -1,7 +1,8 @@
 # VisaThreads automation API (member API keys)
 
-Lets a member's automation (n8n, a script) post, reply and like on VisaThreads
-as that member, without signing in through the browser.
+Lets a member's automation (n8n, a script) post, reply and like on VisaThreads,
+and find, create, join and post in communities (groups), as that member,
+without signing in through the browser.
 
 ## Keys
 
@@ -46,11 +47,40 @@ Fields:
   `experience_category`: `Visa interview`, `Application & documents`,
   `Approval & timeline`, `Refusal & reapplication`, `Renewal & extension`,
   `Travel & arrival`, `Other` (default).
-- `community_id`: post into a group the member has joined.
+- `community_id`: post into a community the member has joined (or use
+  `POST /api/v1/communities/{communityId}/posts`).
 - `postId` / `replyId` are member-content UUIDs: the last part of
   `/questions/{postId}` or `/experiences/{postId}`, and `#answer-{replyId}` on a
   reply. Archived source threads (`apify-…` ids) cannot be replied to or voted
   on through the API yet.
+
+### Communities (groups)
+
+Communities are the website's groups (`/us/en/c/{slug}`). Reads accept the
+community id or its address (`slug`); writes take the id.
+
+| Method & path | Body / query | Success |
+| --- | --- | --- |
+| `GET /api/v1/communities` | `?q=&category=&country=&limit=&cursor=` | `200 { communities: [{ id, slug, name, description, country, category, member_count, joined, role, url }], next_cursor }` |
+| `GET /api/v1/communities/mine` | same query | `200` same shape, only communities the member belongs to |
+| `GET /api/v1/communities/{idOrSlug}` | — | `200 { id, slug, name, description, country, category, rules, member_count, created_at, joined, role, url }` |
+| `GET /api/v1/communities/{idOrSlug}/posts` | `?cursor=` | `200 { community_id, slug, posts: [{ id, type, title, excerpt, author, visa_type, tags, score, reply_count, status, created_at, url }], next_cursor }` (20 per page, newest first) |
+| `POST /api/v1/communities` | `{ "slug", "name", "description", "category"?, "country"?, "rules"? }` | `201 { id, slug, type: "community", role: "owner", url, replayed }` |
+| `POST /api/v1/communities/{communityId}/join` | — | `200 { community_id, slug, joined: true, role, url, replayed }` |
+| `POST /api/v1/communities/{communityId}/leave` | — | `200 { community_id, slug, joined: false, role: null, url, replayed }` |
+| `POST /api/v1/communities/{communityId}/posts` | same body as `POST /api/v1/posts` | `201 { id, type, url, replayed }` |
+
+- `slug`: 3–40 lowercase letters, numbers or single hyphens; must be unused.
+  `name` 3–80 chars, `description` 20–500 chars, `country` 1–80 chars
+  (default `United States`), `rules` up to 5 strings of 1–200 chars.
+- `category`: `Work visas`, `Study`, `Family`, `Travel`, `Settlement`, `General` (default).
+- The creator becomes the owner and a member. Owners cannot leave
+  (`403 rejected`) until ownership is transferred on the website.
+- Posting requires membership: join first, or the post answers
+  `403 rejected` "Join this community before posting".
+- Pass `next_cursor` back as `cursor` for the next page; `null` means the last page.
+- Only public, active communities and non-archived posts are visible, the same
+  as on the website when signed out. A banned member cannot rejoin.
 
 ### Errors
 
@@ -75,10 +105,11 @@ Body: `{ "error": { "code", "message" } }`.
 - 300 requests per minute per client IP (`SECURITY_READ_LIMIT`, key
   `member-api:<ip>`), counting invalid keys. These answer 429 but never ban the
   IP, because n8n Cloud and similar services share outbound IPs.
-- Per member per rolling hour, across all keys: 20 posts, 60 replies, 300 votes
-  (replays do not count).
+- Per member per rolling hour, across all keys: 20 posts, 60 replies, 300 votes,
+  3 community creations, 60 joins, 60 leaves (replays and reads do not count).
 - The website's own limits also apply: 5 posts per 10 minutes, 30 replies per
-  10 minutes, 120 votes per minute, and link/duplicate-text spam limits.
+  10 minutes, 120 votes per minute, 3 new communities per day, 30 joins or
+  leaves per minute, and link/duplicate-text spam limits.
 
 ## n8n
 
@@ -175,6 +206,28 @@ curl -sS https://visathreads.com/api/v1/posts -H "Authorization: Bearer $VISATHR
 curl -sS https://visathreads.com/api/v1/posts/$POST_ID/vote -H "Authorization: Bearer $VISATHREADS_KEY" -H 'Content-Type: application/json' --data '{"value":1}'
 ```
 
+Communities: find or create one, join it, then post into it.
+
+```bash
+curl -sS "https://visathreads.com/api/v1/communities?q=h1b&category=Work%20visas" -H "Authorization: Bearer $VISATHREADS_KEY"
+```
+
+```bash
+curl -sS https://visathreads.com/api/v1/communities -H "Authorization: Bearer $VISATHREADS_KEY" -H 'Content-Type: application/json' -H 'Idempotency-Key: group-1' --data '{"slug":"h1b-hyderabad-stamping","name":"H-1B Hyderabad stamping","description":"Slot availability and interview experiences at the Hyderabad consulate.","category":"Work visas","rules":["No personal data","Be kind"]}'
+```
+
+```bash
+curl -sS -X POST https://visathreads.com/api/v1/communities/$COMMUNITY_ID/join -H "Authorization: Bearer $VISATHREADS_KEY"
+```
+
+```bash
+curl -sS https://visathreads.com/api/v1/communities/$COMMUNITY_ID/posts -H "Authorization: Bearer $VISATHREADS_KEY" -H 'Content-Type: application/json' -H 'Idempotency-Key: group-post-1' --data '{"title":"Hyderabad slots opened for January","body":"New H-1B stamping slots appeared this morning for the second week of January.","visa_type":"H-1B"}'
+```
+
+```bash
+curl -sS https://visathreads.com/api/v1/communities/h1b-hyderabad-stamping/posts -H "Authorization: Bearer $VISATHREADS_KEY"
+```
+
 ## How it works / files
 
 - `supabase/migrations/20261215120000_member_api_keys.sql`: `private.member_api_keys`,
@@ -183,6 +236,11 @@ curl -sS https://visathreads.com/api/v1/posts/$POST_ID/vote -H "Authorization: B
   (granted to `anon` only). `api_act` sets the member's JWT claims for the
   write, so every trigger sees `auth.uid()` as the member, and re-checks the
   row-level-security conditions (author, open and visible parent, visible vote target).
+- `supabase/migrations/20261231120000_member_api_communities.sql`: community
+  actions. Creation, join and leave call the website's own
+  `private.create_public_community`, `join_public_community` and
+  `leave_public_community`; reads run in `private.api_read`, which applies the
+  signed-out site's visibility (public, active communities; non-archived posts).
 - `src/lib/member-api-server.ts` + `src/app/api/v1/[...path]/route.ts`: the
   endpoints. The Worker uses only the publishable key; no service-role key.
 - `src/components/AccountApiKeys.tsx`: the settings panel.

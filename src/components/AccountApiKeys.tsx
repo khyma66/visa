@@ -97,7 +97,7 @@ export function AccountApiKeys() {
 
   return <section id="api-keys" aria-labelledby="api-keys-heading" className="scroll-mt-24 p-5 sm:p-7">
     <h2 id="api-keys-heading" className="flex items-center gap-2 text-xl font-bold"><KeyRound size={20} />API Keys For Automation</h2>
-    <p className="mt-2 text-sm leading-6 text-slate-600">Let a tool like n8n post, reply and like as you. Everything it does appears under your username and follows the same community rules as the website. Treat a key like a password and revoke it if it leaks.</p>
+    <p className="mt-2 text-sm leading-6 text-slate-600">Let a tool like n8n post, reply, like and use communities as you. Everything it does appears under your username and follows the same community rules as the website. Treat a key like a password and revoke it if it leaks.</p>
     {demoMode ? <p className="mt-4 text-sm text-slate-500">Sign in with a real account to create API keys.</p> : <>
       {created && <div role="status" className="mt-5 rounded-lg border border-amber-300 bg-amber-50 p-4">
         <p className="text-sm font-bold text-amber-900">Copy your new key now. It will not be shown again.</p>
@@ -126,6 +126,10 @@ export function AccountApiKeys() {
           <li>POST {origin}/api/v1/posts/&lt;post id&gt;/replies {'{"body"}'}</li>
           <li>POST {origin}/api/v1/posts/&lt;post id&gt;/vote {'{"value":1}'}</li>
           <li>POST {origin}/api/v1/replies/&lt;reply id&gt;/vote {'{"value":1}'}</li>
+          <li>GET {origin}/api/v1/communities?q=h1b</li>
+          <li>POST {origin}/api/v1/communities {'{"slug","name","description"}'}</li>
+          <li>POST {origin}/api/v1/communities/&lt;community id&gt;/join</li>
+          <li>POST {origin}/api/v1/communities/&lt;community id&gt;/posts {'{"title","body"}'}</li>
         </ul>
         <p className="mt-3">The post id is the last part of a post&apos;s address, for example <code>/questions/&lt;post id&gt;</code>. Add an <code>Idempotency-Key</code> header so retries never post twice.</p>
       </details>
