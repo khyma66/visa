@@ -82,8 +82,13 @@ export function verifyDevelopmentSyncWorker(config) {
   assert.equal(config.vars.COMMUNITY_SOURCE_MODE, 'snapshot');
   for (const name of Object.keys(config.vars)) assert(!/TOKEN|SECRET|PASSWORD|API_KEY|DATABASE_URL|DIRECT_URL/.test(name), 'Secret or unrelated database value in dev configuration.');
   const populated = value => value != null && (Array.isArray(value) ? value.length > 0 : typeof value === 'object' ? Object.values(value).some(populated) : true);
-  for (const name of ['services', 'd1_databases', 'kv_namespaces', 'r2_buckets', 'hyperdrive', 'queues', 'durable_objects', 'ai', 'workflows', 'vectorize', 'secrets_store_secrets', 'dispatch_namespaces', 'send_email', 'pipelines', 'unsafe', 'browser', 'images', 'analytics_engine_datasets', 'mtls_certificates', 'logfwdr', 'cloudchamber', 'ai_search_namespaces', 'ai_search', 'agent_memory', 'k2', 'artifacts', 'flagship', 'worker_loaders', 'vpc_services', 'vpc_networks']) assert(!populated(config[name]), 'Unreviewed resource binding in dev sync.');
+  // The visa-central-only community digest store is the one reviewed Durable Object.
+  assert.deepEqual(config.durable_objects?.bindings ?? [], DEV_DURABLE_OBJECTS, 'Unreviewed Durable Object in dev sync.');
+  assert.deepEqual((config.migrations ?? []).map(({tag, new_sqlite_classes}) => ({tag, new_sqlite_classes})), DEV_DO_MIGRATIONS, 'Unreviewed Durable Object migration in dev sync.');
+  for (const name of ['services', 'd1_databases', 'kv_namespaces', 'r2_buckets', 'hyperdrive', 'queues', 'ai', 'workflows', 'vectorize', 'secrets_store_secrets', 'dispatch_namespaces', 'send_email', 'pipelines', 'unsafe', 'browser', 'images', 'analytics_engine_datasets', 'mtls_certificates', 'logfwdr', 'cloudchamber', 'ai_search_namespaces', 'ai_search', 'agent_memory', 'k2', 'artifacts', 'flagship', 'worker_loaders', 'vpc_services', 'vpc_networks']) assert(!populated(config[name]), 'Unreviewed resource binding in dev sync.');
 }
+export const DEV_DURABLE_OBJECTS = [{ name: 'COMMUNITY_DIGESTS', class_name: 'CommunityDigests' }];
+export const DEV_DO_MIGRATIONS = [{ tag: 'dev-community-digests-v1', new_sqlite_classes: ['CommunityDigests'] }];
 const securityDevLimits = {
   SECURITY_READ_LIMIT: { namespace_id:'6501431', simple:{limit:300,period:60} },
   SECURITY_ARCHIVE_LIMIT: { namespace_id:'6501432', simple:{limit:12,period:60} },
@@ -112,6 +117,8 @@ export function verifyDevelopmentSyncSettings(settings) {
       if (Object.hasOwn(fixed, binding.name) && !(legacy && binding.name === 'NEXT_PUBLIC_DEPLOYMENT_TARGET')) assert.equal(binding.text, fixed[binding.name], 'Existing dev setting differs from the reviewed isolated configuration.');
     } else if (binding.type === 'ratelimit') {
       assert.deepEqual({namespace_id:String(binding.namespace_id),simple:binding.simple},securityDevLimits[binding.name], 'Only reviewed isolated dev security limits may be retained.');
+    } else if (binding.type === 'durable_object_namespace') {
+      assert(DEV_DURABLE_OBJECTS.some(row => row.name === binding.name && row.class_name === binding.class_name) && !binding.script_name, 'Only the reviewed dev community digest store may be retained.');
     } else assert(binding.type === 'secret_text' || (binding.type === 'assets' && binding.name === 'ASSETS') || (binding.type === 'version_metadata' && binding.name === 'CF_VERSION_METADATA'), 'Existing dev resource binding requires review before sync.');
   }
   assert.equal(stored.NEXT_PUBLIC_SITE_URL, DEV_SITE);

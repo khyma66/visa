@@ -96,6 +96,11 @@
     },
     "sandbox": {
       "name": "visathreads-sandbox",
+      "main": "./src/worker-dev.ts",
+      "durable_objects": {
+        "bindings": [{"name":"COMMUNITY_DIGESTS","class_name":"CommunityDigests"}]
+      },
+      "migrations": [{"tag":"dev-community-digests-v1","new_sqlite_classes":["CommunityDigests"]}],
       "ratelimits": [
         {"name":"SECURITY_READ_LIMIT","namespace_id":"6501431","simple":{"limit":300,"period":60}},
         {"name":"SECURITY_ARCHIVE_LIMIT","namespace_id":"6501432","simple":{"limit":12,"period":60}},
