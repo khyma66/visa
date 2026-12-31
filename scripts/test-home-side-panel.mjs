@@ -93,17 +93,17 @@ test('upcoming intakes roll forward from the current date instead of a fixed yea
   for (const bad of ['MI', '12345', '<b>x</b>', 'U'.repeat(61)]) assert.throws(() => normalizeUniversity(bad), /3–60/);
 });
 
-test('rail uses one tab strip for Groups and Experiences, then the related posts it is given', () => {
+test('rail uses one tab strip for Community and Experiences, then the related posts it is given', () => {
   const h = new Harness();
   try {
     const tree = h.render(HomeSidePanel, { visaType: 'H-1B', children: 'RELATED CONTENT' });
     const [top, related] = tree.props.children;
-    assert.equal(top.props['aria-label'], 'Groups and experiences');
+    assert.equal(top.props['aria-label'], 'Community and experiences');
     const tabs = nodes(top).filter((node) => node.props?.role === 'tab').map((node) => textOf(node).trim());
-    assert.deepEqual(tabs, ['Groups', 'Experiences']);
+    assert.deepEqual(tabs, ['Community', 'Experiences']);
     const panels = nodes(top).filter((node) => node.props?.role === 'tabpanel');
     assert.equal(panels.length, 2);
-    assert.equal(panels[0].props.hidden, false, 'Groups is the default tab');
+    assert.equal(panels[0].props.hidden, false, 'Community is the default tab');
     assert.equal(panels[1].props.hidden, true, 'Experiences waits for its tab');
     assert.equal(nodes(panels[0]).find((node) => node.type === VisaGroups)?.props.visaType, 'H-1B');
     assert.equal(related.props['aria-label'], 'Related posts');
@@ -117,15 +117,15 @@ test('groups follow the feed visa; only F-1 offers Spring and Fall intakes', asy
   h.onSelect = (query) => ({ data: filters(query).group_visa_type === 'F-1 / OPT' ? [group('Arizona State University', 'f1-fall27-arizona-state-university-ab12', 4)] : [], error: null });
   try {
     h.render(VisaGroups, { visaType: 'H-1B' }); await h.settle();
-    assert.deepEqual(pressed(h, 'Group visa type'), ['H1B']);
+    assert.deepEqual(pressed(h, 'Community visa type'), ['H1B']);
     assert.equal(nodes(h.tree).some((node) => node.props?.role === 'group' && /intake$/.test(node.props['aria-label'] ?? '')), false, 'No intake tabs for H1B');
     assert.equal(h.selects.length, 0, 'Non-F-1 visas do not query intake groups');
-    assert.match(textOf(h.tree), /H1B groups by university and intake are coming soon/);
+    assert.match(textOf(h.tree), /H1B communities by university and intake are coming soon/);
     const placeholder = find(h, (node) => node.type === 'button' && /coming soon/.test(textOf(node)), 'coming-soon create button');
     assert.equal(placeholder.props.disabled, true);
     await click(h, 'F1 / OPT');
     assert.deepEqual(pressed(h, 'F1 / OPT intake'), [intakes[0].label]);
-    assert.deepEqual(pressed(h, 'Group visa type'), ['F1 / OPT']);
+    assert.deepEqual(pressed(h, 'Community visa type'), ['F1 / OPT']);
     assert.equal(h.selects[0].table, 'community_directory');
     assert.deepEqual(filters(h.selects[0]), { group_visa_type: 'F-1 / OPT', intake_term: intakes[0].term, intake_year: intakes[0].year });
     assert(h.selects[0].ops.some(([op, n]) => op === 'limit' && n === 24), 'Group reads are bounded');
@@ -147,7 +147,7 @@ test('signed-in members create a university group for the selected visa and inta
   h.onRpc = () => { created = true; return { data: { id: '22222222-2222-4222-8222-000000000001', slug: 'f1-spring27-arizona-state-ab12', created: true }, error: null }; };
   try {
     h.render(VisaGroups, { visaType: 'F-1 / OPT' }); await h.settle();
-    await click(h, `Create F1 / OPT · ${intakes[0].label} group`);
+    await click(h, `Create F1 / OPT · ${intakes[0].label} community`);
     const input = find(h, (node) => node.type === 'input' && node.props.id === 'visa-group-university', 'university field');
     assert.equal(input.props.autoFocus, true); assert.equal(input.props.maxLength, 60);
     assert(nodes(h.tree).some((node) => node.type === 'label' && node.props.htmlFor === 'visa-group-university'));
@@ -159,7 +159,7 @@ test('signed-in members create a university group for the selected visa and inta
     assert.doesNotMatch(textOf(h.tree), /3–60 letters/, 'Typing clears the error');
     await find(h, (node) => node.type === 'form', 'form').props.onSubmit({ preventDefault() {} }); h.render(); await h.settle();
     assert.deepEqual(h.rpcs, [{ name: 'create_intake_group', args: { target_visa: 'F-1 / OPT', target_term: intakes[0].term, target_year: intakes[0].year, university_name: 'Arizona State University', expected_user: member } }]);
-    assert.match(textOf(h.tree), /Group created: Open Arizona State University/);
+    assert.match(textOf(h.tree), /Community created: Open Arizona State University/);
     assert(nodes(h.tree).filter((node) => typeof node.props?.href === 'string' && node.props.href === '/us/en/c/f1-spring27-arizona-state-ab12').length >= 2, 'Notice and refreshed list link to the group');
     assert(!nodes(h.tree).some((node) => node.type === 'form'), 'Form closes after success');
   } finally { h.close(); }
@@ -178,11 +178,11 @@ test('an existing group is offered instead of a duplicate, and server errors sta
     await open();
     find(h, (node) => node.type === 'input', 'field').props.onChange({ target: { value: 'Stanford University' } }); h.render();
     await find(h, (node) => node.type === 'form', 'form').props.onSubmit({ preventDefault() {} }); h.render(); await h.settle();
-    assert.match(textOf(h.tree), /This group already exists: Open Stanford University/);
+    assert.match(textOf(h.tree), /This community already exists: Open Stanford University/);
     await open();
     find(h, (node) => node.type === 'input', 'field').props.onChange({ target: { value: 'Another University' } }); h.render();
     await find(h, (node) => node.type === 'form', 'form').props.onSubmit({ preventDefault() {} }); h.render();
-    assert.match(textOf(find(h, (node) => node.props?.role === 'alert', 'alert')), /several groups today/);
+    assert.match(textOf(find(h, (node) => node.props?.role === 'alert', 'alert')), /several communities today/);
     assert.equal(find(h, (node) => node.type === 'input', 'field').props.value, 'Another University', 'Draft is kept after an error');
     await click(h, 'Cancel');
     assert(!nodes(h.tree).some((node) => node.type === 'form'));
@@ -194,8 +194,8 @@ test('signed-out visitors see groups and a login link that returns to the same p
   h.auth = { user: null };
   try {
     h.render(VisaGroups, {}); await h.settle();
-    assert.deepEqual(pressed(h, 'Group visa type'), ['F1 / OPT'], 'Defaults to the first group visa');
-    const login = find(h, (node) => typeof node.props?.href === 'string' && textOf(node).includes('Log in to create a group'), 'login link');
+    assert.deepEqual(pressed(h, 'Community visa type'), ['F1 / OPT'], 'Defaults to the first group visa');
+    const login = find(h, (node) => typeof node.props?.href === 'string' && textOf(node).includes('Log in to create a community'), 'login link');
     assert.equal(login.props.href, `/login?next=${encodeURIComponent('/us/en?visa=H-1B&sort=score')}#sign-in`);
     assert(!nodes(h.tree).some((node) => node.type === 'button' && /^Create/.test(textOf(node))));
     assert.equal(h.selects.length, 1, 'Groups are still listed for visitors');
@@ -211,7 +211,7 @@ test('group load failures explain the problem and retry', async () => {
     assert.match(textOf(h.tree), /not available on this environment yet/);
     assert(nodes(h.tree).some((node) => node.type === 'button' && /^Create F1/.test(textOf(node))), 'The create placeholder stays visible while the list is unavailable');
     fail = false; await click(h, 'Retry');
-    assert.match(textOf(h.tree), /groups yet/);
+    assert.match(textOf(h.tree), /communities yet/);
   } finally { h.close(); }
 });
 
@@ -253,10 +253,12 @@ test('home fills the viewport: title-only header, compact filters below it, scro
   assert.match(home, /<main className="page-shell home-workspace">/);
   assert.match(home, /<ResizablePostLayout fill className="home-fit min-h-0 flex-1"/);
   assert.doesNotMatch(header, /<p /, 'No description under the title');
-  for (const control of ['Search visa questions', 'aria-label="Experience category"', 'aria-label="Post source"', 'aria-label="Filter by visa"', '>Experience</Link>'])
+  for (const control of ['Search visa questions', 'aria-label="Experience category"', 'aria-label="Post source"', 'aria-label="Filter by visa"'])
     assert(header.indexOf(control) > header.indexOf('feed-toolbar'), `${control} sits in the filters below the title`);
-  assert.match(header, /lg:inline-flex"><span className="sr-only">Sort<\/span><select/, 'Desktop uses one compact sort control');
-  assert.match(header, /aria-label=\{experience \? 'Sort experiences' : 'Sort questions'\} className="flex items-center gap-1 overflow-x-auto overscroll-x-contain \[scrollbar-width:none\] lg:hidden"/, 'Phones keep sort buttons in one scrolling row');
+  assert(!header.includes('>Experience</Link>'), 'Experience is a top-level tab, not a feed filter');
+  assert(!header.includes('<span className="sr-only">Sort</span><select'), 'Sort is the same chip row on every screen size');
+  assert.match(header, /aria-label=\{experience \? 'Sort experiences' : 'Sort questions'\} className="feed-scroll-row flex items-center gap-1 overflow-x-auto overscroll-x-contain \[scrollbar-width:none\]"/, 'Sort buttons sit in one scrolling row at every width');
+  assert(header.indexOf('aria-label="Filter by visa"') < header.indexOf("aria-label={experience ? 'Sort experiences'"), 'Visa chips come first; New, Active and the other sorts sit under them');
   assert.match(home, /id="question-list" aria-label="Community questions" aria-busy=\{loading\} className="mt-1\.5 min-w-0 lg:mt-1 scroll-mt-24 lg:min-h-0 lg:flex-1 lg:overflow-y-auto/, 'Only the posts scroll on desktop');
   assert.match(globals, /#main-content > \.home-workspace \{ container: home-workspace \/ inline-size;/);
   assert.match(globals, /@container home-workspace \(min-width: 1000px\) \{\s*\.home-fit \{ height: calc\(100dvh - 65px - 22px\); \}/);

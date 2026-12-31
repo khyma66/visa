@@ -31,7 +31,6 @@ export function CommunityNavigation({ mobile = false, onNavigate }: { mobile?: b
       { href: '/my-communities', label: 'My Communities', icon: Users },
       { href: '/notifications', label: 'Notifications', icon: Bell },
       { href: '/messages', label: 'Messages', icon: MessageCircle },
-      { href: '/communities/new', label: 'Start a Community', icon: Plus },
     ] },
   ];
   return <nav aria-label={mobile ? 'Mobile navigation' : 'Main navigation'} className="community-navigation capitalize">

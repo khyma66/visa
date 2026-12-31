@@ -41,19 +41,19 @@ export function normalizeUniversity(value: string) {
 }
 
 function client() {
-  if (!isSupabaseConfigured) throw new Error('Groups are unavailable until the community service is connected.');
+  if (!isSupabaseConfigured) throw new Error('Communities are unavailable until the community service is connected.');
   return getSupabase();
 }
 
 function apiError(error: { code?: string; message?: string }, fallback: string) {
   const message = error.message ?? '';
   if (message.includes('acknowledge')) return new Error('Review and accept the current community policies in your account, then try again.');
-  if (message.includes('Too many requests')) return new Error('You have created several groups today. Please try again tomorrow.');
+  if (message.includes('Too many requests')) return new Error('You have created several communities today. Please try again tomorrow.');
   if (message.includes('Account changed')) return new Error('Your account changed in another tab. Reload the page and try again.');
   if (error.code === '23505') return new Error('A community with this name already exists. Search for it in Explore Communities.');
   if (error.code === '22023' && message) return new Error(message.endsWith('.') ? message : `${message}.`);
-  if (error.code === '42501' || error.code === 'PGRST301') return new Error('Log in again to create a group.');
-  if (error.code === 'PGRST202' || error.code === 'PGRST205' || error.code === '42P01' || error.code === '42703') return new Error('Groups are not available on this environment yet. Please try again later.');
+  if (error.code === '42501' || error.code === 'PGRST301') return new Error('Log in again to create a community.');
+  if (error.code === 'PGRST202' || error.code === 'PGRST205' || error.code === '42P01' || error.code === '42703') return new Error('Communities are not available on this environment yet. Please try again later.');
   return new Error(fallback);
 }
 
@@ -70,7 +70,7 @@ export async function listIntakeGroups(visa: string, intake: Pick<Intake, 'term'
     .order('member_count', { ascending: false }).order('slug', { ascending: true }).limit(24);
   if (signal) query = query.abortSignal(signal);
   const { data, error } = await query;
-  if (error) throw apiError(error, 'Groups could not be loaded. Please retry.');
+  if (error) throw apiError(error, 'Communities could not be loaded. Please retry.');
   return (data ?? []) as IntakeGroup[];
 }
 
@@ -78,14 +78,14 @@ export async function listIntakeGroups(visa: string, intake: Pick<Intake, 'term'
 export async function createIntakeGroup(input: { visa: string; intake: Pick<Intake, 'term' | 'year'>; university: string; expectedUser: string }): Promise<CreatedIntakeGroup> {
   checkIntake(input.visa, input.intake);
   const university = normalizeUniversity(input.university);
-  if (!UUID.test(input.expectedUser)) throw new Error('Log in again to create a group.');
+  if (!UUID.test(input.expectedUser)) throw new Error('Log in again to create a community.');
   const { data, error } = await client().rpc('create_intake_group', {
     target_visa: input.visa, target_term: input.intake.term, target_year: input.intake.year,
     university_name: university, expected_user: input.expectedUser,
   });
-  if (error) throw apiError(error, 'The group could not be created. Please retry.');
+  if (error) throw apiError(error, 'The community could not be created. Please retry.');
   const result = data as CreatedIntakeGroup | null;
   if (!result || !UUID.test(result.id) || !SLUG.test(result.slug) || typeof result.created !== 'boolean')
-    throw new Error('The group service returned an invalid result. Check the group list before retrying.');
+    throw new Error('The community service returned an invalid result. Check the community list before retrying.');
   return result;
 }

@@ -21,8 +21,12 @@ const desktop = rules.find(rule => rule.selector === ':root' && rule.parent.para
 
 test('post and reply votes keep equal targets and compact horizontal spacing on phones', () => {
   const sizes = rules.filter(rule => property(rule, '--post-action-size'));
-  assert.equal(sizes.length, 1, 'No viewport or container override may resize just some action bars');
+  assert.equal(sizes.length, 2, 'Only the base size and one touch override may set the action height');
   assert.equal(property(sizes[0], '--post-action-size'), '40px');
+  const touch = sizes[1];
+  assert.equal(touch.parent.params, '(pointer: coarse)');
+  assert.equal(touch.selector, '.post-toolbar, .feed-post-toolbar', 'Touch screens resize every action bar together');
+  assert.equal(property(touch, '--post-action-size'), '44px');
   assert.equal(property(sizes[0], 'flex-wrap'), 'wrap');
   const vote = rules.find(rule => rule.selector === '.vote-controls button');
   for (const dimension of ['height', 'min-height']) {
@@ -76,13 +80,13 @@ test('desktop headings stay restrained while reading, metadata and UI sizes stay
   assert.doesNotMatch(source, /@import\s+url|@font-face/, 'No added font-download or privacy dependency');
 });
 
-test('sort controls match the reading font and respond without animation delay', () => {
+test('sort controls are compact chips and respond without animation delay', () => {
   const sort = rules.find(rule => rule.selector === '.feed-sort-button');
-  assert.equal(property(sort, 'font-size'), 'var(--type-body)');
+  assert.equal(property(sort, 'font-size'), '0.8125rem');
   assert.equal(property(sort, 'font-weight'), '600');
-  assert.equal(property(sort, 'line-height'), '1.5');
+  assert.equal(property(sort, 'line-height'), '1.25');
   assert.equal(property(sort, 'letter-spacing'), 'normal');
-  assert.equal(property(sort, 'min-height'), '44px');
+  assert.equal(property(sort, 'min-height'), '32px');
   assert.equal(property(sort, 'transition'), 'none');
   assert.equal(property(sort, 'cursor'), 'pointer');
   assert.equal(property(rules.find(rule => rule.selector === '.nav-item-active'), 'font-weight'), '600');
@@ -188,8 +192,10 @@ test('navigation and account menus stay reachable on narrow and short viewports'
   for (const selector of ['.header-auth-button', '.header-ask', '.notification-icon', '.header-account-panel :is(a, button)']) {
     assert(rules.some(rule => rule.selector === selector && property(rule, 'min-height') === '44px'), selector);
   }
-  const shortcuts = rules.find(rule => rule.selector === '.community-shortcuts nav' && rule.parent.params === '(max-width: 639px)');
-  assert.equal(property(shortcuts, 'display'), undefined, 'Mobile shortcuts retain the shared single-row layout');
+  const tabs = rules.find(rule => rule.selector === '.community-tabs' && rule.parent.params === '(max-width: 639px)');
+  assert.equal(property(tabs, 'display'), 'grid', 'Phone tabs fit the width in one row without scrolling');
+  assert.equal(property(tabs, 'grid-template-columns'), 'repeat(4, minmax(0, 1fr))');
+  assert(rules.some(rule => rule.selector === '.community-tab' && rule.parent.params === '(max-width: 639px)' && property(rule, 'min-height') === '52px'));
   const header = await readFile(new URL('src/components/SiteHeader.tsx', root), 'utf8');
   assert.match(header, /<FeedbackLauncher mobileNavigation \/>/);
   const feedback = await readFile(new URL('src/components/FeedbackLauncher.tsx', root), 'utf8');
