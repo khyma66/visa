@@ -80,13 +80,13 @@ test('desktop headings stay restrained while reading, metadata and UI sizes stay
   assert.doesNotMatch(source, /@import\s+url|@font-face/, 'No added font-download or privacy dependency');
 });
 
-test('sort controls match the reading font and respond without animation delay', () => {
+test('sort controls are compact chips and respond without animation delay', () => {
   const sort = rules.find(rule => rule.selector === '.feed-sort-button');
-  assert.equal(property(sort, 'font-size'), 'var(--type-body)');
+  assert.equal(property(sort, 'font-size'), '0.8125rem');
   assert.equal(property(sort, 'font-weight'), '600');
-  assert.equal(property(sort, 'line-height'), '1.5');
+  assert.equal(property(sort, 'line-height'), '1.25');
   assert.equal(property(sort, 'letter-spacing'), 'normal');
-  assert.equal(property(sort, 'min-height'), '44px');
+  assert.equal(property(sort, 'min-height'), '32px');
   assert.equal(property(sort, 'transition'), 'none');
   assert.equal(property(sort, 'cursor'), 'pointer');
   assert.equal(property(rules.find(rule => rule.selector === '.nav-item-active'), 'font-weight'), '600');
