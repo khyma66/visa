@@ -1,7 +1,19 @@
 {
   "source": "Federal Register",
-  "retrievedAt": "2026-12-30T20:20:12.536Z",
+  "retrievedAt": "2026-12-31T20:37:33.767Z",
   "articles": [
+    {
+      "id": "2026-26610",
+      "title": "Agency Information Collection Activities; Extension, Without Change, of a Currently Approved Collection: Petition for Alien Fiancé(e)",
+      "url": "https://www.federalregister.gov/documents/2026/12/31/2026-26610/agency-information-collection-activities-extension-without-change-of-a-currently-approved-collection",
+      "publishedOn": "2026-12-31",
+      "type": "Notice",
+      "agencies": [
+        "Homeland Security Department",
+        "U.S. Citizenship and Immigration Services"
+      ],
+      "summary": "The Department of Homeland Security (DHS), U.S. Citizenship and Immigration Services (USCIS) will be submitting the following information collection request to the Office of Management and Budget (OMB) for review and clearance in accordance with the Paperwork Reduction Act of 1995. The purpose of this notice is to allow an additional 30 days for public comments."
+    },
     {
       "id": "2026-26544",
       "title": "Agency Information Collection Activities; Extension, Without Change, of a Currently Approved Collection: Application To Preserve Residence for Naturalization",
@@ -270,18 +282,6 @@
       "id": "2026-26522",
       "title": "Agency Information Collection Activities; Extension, Without Change, of a Currently Approved Collection: Application for Relief Under Former Section 212(c) of the Immigration and Nationality Act",
       "url": "https://www.federalregister.gov/documents/2026/12/30/2026-26522/agency-information-collection-activities-extension-without-change-of-a-currently-approved-collection",
-      "publishedOn": "2026-12-30",
-      "type": "Notice",
-      "agencies": [
-        "Homeland Security Department",
-        "U.S. Citizenship and Immigration Services"
-      ],
-      "summary": "The Department of Homeland Security (DHS), U.S. Citizenship and Immigration Services (USCIS) will be submitting the following information collection request to the Office of Management and Budget (OMB) for review and clearance in accordance with the Paperwork Reduction Act of 1995. The purpose of this notice is to allow an additional 30 days for public comments."
-    },
-    {
-      "id": "2026-26521",
-      "title": "Agency Information Collection Activities; Extension, Without Change, of a Currently Approved Collection: Application for Carrier Documentation",
-      "url": "https://www.federalregister.gov/documents/2026/12/30/2026-26521/agency-information-collection-activities-extension-without-change-of-a-currently-approved-collection",
       "publishedOn": "2026-12-30",
       "type": "Notice",
       "agencies": [
