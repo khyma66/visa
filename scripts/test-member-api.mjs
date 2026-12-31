@@ -129,3 +129,55 @@ test('the migration keeps keys private and exposes api_act only to the Worker ro
   const wrangler = await readFile(new URL('../wrangler.jsonc', import.meta.url), 'utf8');
   assert.equal(wrangler.match(/"name":"MEMBER_API_LIMIT"/g)?.length, 4, 'Every environment has the per-key limit');
 });
+
+const group = '22222222-2222-4222-8222-222222222222';
+test('community routes map methods, ids and addresses', () => {
+  assert.equal(resolveRoute(['communities'], 'GET').action, 'communities');
+  assert.equal(resolveRoute(['communities'], 'POST').action, 'community_create');
+  assert.equal(resolveRoute(['communities', 'mine'], 'GET').action, 'my_communities');
+  assert.equal(resolveRoute(['communities', 'h1b-stamping'], 'GET').action, 'community');
+  assert.equal(resolveRoute(['communities', group, 'posts'], 'GET').action, 'community_posts');
+  assert.equal(resolveRoute(['communities', group, 'posts'], 'POST').action, 'post');
+  assert.equal(resolveRoute(['communities', group, 'join'], 'POST').action, 'community_join');
+  assert.equal(resolveRoute(['communities', group, 'leave'], 'POST').action, 'community_leave');
+  // Writes take the stable id only; addresses are for reads.
+  assert.equal(resolveRoute(['communities', 'h1b-stamping', 'join'], 'POST'), null);
+  assert.equal(resolveRoute(['communities', 'h1b-stamping', 'posts'], 'POST'), null);
+  assert.equal(resolveRoute(['communities', 'Bad_Slug!'], 'GET'), null);
+  assert.equal(resolveRoute(['communities', group, 'members'], 'GET'), null);
+});
+
+test('posting into a community forces the path id over any body community_id', async () => {
+  const { calls, fetcher } = fake({ ok: true, replayed: false, result: { id: post, type: 'question', url: `/questions/${post}` } });
+  const response = await handleMemberApi(req(`communities/${group}/posts`, { body: { title: 'A clear H-1B title here', body: 'x'.repeat(40), community_id: post } }), ['communities', group, 'posts'], env, fetcher);
+  assert.equal(response.status, 201);
+  assert.equal(calls[0].body.p_action, 'post');
+  assert.equal(calls[0].body.p_payload.community_id, group);
+});
+
+test('community reads pass query filters and make list urls absolute', async () => {
+  const { calls, fetcher } = fake({ ok: true, result: { communities: [{ id: group, slug: 'h1b', url: '/us/en/c/h1b' }], next_cursor: 'h1b' } });
+  const response = await handleMemberApi(req('communities?q=h1b&category=Work%20visas&limit=5&ignored=1', { method: 'GET' }), ['communities'], env, fetcher);
+  assert.equal(response.status, 200);
+  assert.deepEqual(calls[0].body.p_payload, { q: 'h1b', category: 'Work visas', limit: '5' });
+  const json = await response.json();
+  assert.equal(json.communities[0].url, 'https://visathreads.com/us/en/c/h1b');
+  assert.equal(json.next_cursor, 'h1b');
+  assert.equal(json.replayed, undefined);
+});
+
+test('creating, joining and leaving report status and replays', async () => {
+  const created = fake({ ok: true, replayed: false, result: { id: group, slug: 'h1b', url: '/us/en/c/h1b' } });
+  const response = await handleMemberApi(req('communities', { body: { slug: 'h1b', name: 'H1B', description: 'd'.repeat(30), rules: ['Be kind'], owner: 'x' } }), ['communities'], env, created.fetcher);
+  assert.equal(response.status, 201);
+  assert.deepEqual(created.calls[0].body.p_payload, { slug: 'h1b', name: 'H1B', description: 'd'.repeat(30), rules: ['Be kind'] });
+  const joined = fake({ ok: true, replayed: true, result: { community_id: group, joined: true } });
+  const join = await handleMemberApi(req(`communities/${group}/join`), ['communities', group, 'join'], env, joined.fetcher);
+  assert.equal(join.status, 200);
+  assert.equal((await join.json()).replayed, true);
+  const wrong = await handleMemberApi(req(`communities/${group}/join`, { method: 'GET' }), ['communities', group, 'join'], env, joined.fetcher);
+  assert.equal(wrong.status, 405);
+  assert.equal(wrong.headers.get('allow'), 'POST');
+  const both = await handleMemberApi(req('communities', { method: 'DELETE' }), ['communities'], env, joined.fetcher);
+  assert.equal(both.headers.get('allow'), 'GET, POST');
+});

@@ -1,15 +1,21 @@
-// Member API keys: lets a member's automation (n8n, a script) post, reply and
-// vote as that member. See docs/visathreads-automation-api.md.
+// Member API keys: lets a member's automation (n8n, a script) post, reply,
+// vote and use communities (groups) as that member.
+// See docs/visathreads-automation-api.md.
 import { normalizeTags } from './tagging';
 import type { SecurityBindings } from './security-edge';
 
 type Limiter = { limit(input: { key: string }): Promise<{ success: boolean }> };
 export type MemberApiBindings = SecurityBindings & { MEMBER_API_LIMIT?: Limiter };
-type Action = 'me' | 'post' | 'reply' | 'vote';
-type Route = { action: Action; method: string; payload?: (body: Record<string, unknown>) => Record<string, unknown> };
+type Action = 'me' | 'post' | 'reply' | 'vote'
+  | 'communities' | 'my_communities' | 'community' | 'community_posts'
+  | 'community_create' | 'community_join' | 'community_leave';
+type Payload = Record<string, unknown>;
+type Route = { action: Action; method: string; payload?: (body: Payload) => Payload; query?: (params: URLSearchParams) => Payload };
+const READS = new Set<Action>(['me', 'communities', 'my_communities', 'community', 'community_posts']);
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const KEY = /^vtk_[A-Za-z0-9_-]{43}$/;
+const SLUG = /^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$/;
 const MAX_BODY = 32 * 1024;
 const statusFor: Record<string, number> = {
   invalid_key: 401, revoked_key: 403, member_inactive: 403, policy_required: 403, rejected: 403,
@@ -33,22 +39,53 @@ export function apiError(code: string, status: number, message = messages[code] 
   return apiJson({ error: { code, message } }, status, headers);
 }
 
-/** Maps /api/v1/<segments> to an action. Ids are checked here so bad ids never reach the database. */
-export function resolveRoute(segments: string[]): Route | null {
+const pick = (params: URLSearchParams, names: string[]) => Object.fromEntries(names.flatMap(name => {
+  const value = params.get(name);
+  return value === null ? [] : [[name, value]];
+}));
+const postPayload = (body: Payload): Payload => {
+  const tags = Array.isArray(body.tags) ? normalizeTags(body.tags.filter((tag): tag is string => typeof tag === 'string')) : body.tags;
+  return { title: body.title, body: body.body, visa_type: body.visa_type, post_kind: body.post_kind,
+    experience_category: body.experience_category, community_id: body.community_id, ...(tags === undefined ? {} : { tags }) };
+};
+
+/** Every route for /api/v1/<segments>, one per method. Ids are checked here so bad ids never reach the database. */
+export function resolveRoutes(segments: string[]): Route[] {
   const [root, id, leaf, extra] = segments;
-  if (extra !== undefined) return null;
-  if (root === 'me' && id === undefined) return { action: 'me', method: 'GET' };
-  if (root === 'posts' && id === undefined) return { action: 'post', method: 'POST', payload: body => {
-    const tags = Array.isArray(body.tags) ? normalizeTags(body.tags.filter((tag): tag is string => typeof tag === 'string')) : body.tags;
-    return { title: body.title, body: body.body, visa_type: body.visa_type, post_kind: body.post_kind,
-      experience_category: body.experience_category, community_id: body.community_id, ...(tags === undefined ? {} : { tags }) };
-  } };
-  if (!id || !UUID.test(id)) return null;
-  if (root === 'posts' && leaf === 'replies') return { action: 'reply', method: 'POST', payload: body => ({ post_id: id.toLowerCase(), body: body.body }) };
-  if ((root === 'posts' || root === 'replies') && leaf === 'vote') {
-    return { action: 'vote', method: 'POST', payload: body => ({ target: root === 'posts' ? 'post' : 'reply', id: id.toLowerCase(), value: body.value === undefined ? 1 : body.value }) };
+  if (extra !== undefined) return [];
+  if (root === 'me' && id === undefined) return [{ action: 'me', method: 'GET' }];
+  if (root === 'posts' && id === undefined) return [{ action: 'post', method: 'POST', payload: postPayload }];
+  if (root === 'communities') {
+    if (id === undefined) return [
+      { action: 'communities', method: 'GET', query: params => pick(params, ['q', 'category', 'country', 'cursor', 'limit']) },
+      { action: 'community_create', method: 'POST', payload: body => ({ slug: body.slug, name: body.name, description: body.description,
+        country: body.country, category: body.category, ...(body.rules === undefined ? {} : { rules: body.rules }) }) },
+    ];
+    if (id === 'mine' && leaf === undefined) return [{ action: 'my_communities', method: 'GET', query: params => pick(params, ['q', 'category', 'country', 'cursor', 'limit']) }];
+    const isId = UUID.test(id ?? '');
+    if (!isId && !SLUG.test(id ?? '')) return [];
+    const community = id!.toLowerCase();
+    if (leaf === undefined) return [{ action: 'community', method: 'GET', query: () => ({ community_id: community }) }];
+    if (leaf === 'posts') return [
+      { action: 'community_posts', method: 'GET', query: params => ({ community_id: community, ...pick(params, ['cursor']) }) },
+      ...(isId ? [{ action: 'post' as const, method: 'POST', payload: (body: Payload) => ({ ...postPayload(body), community_id: community }) }] : []),
+    ];
+    if (isId && leaf === 'join') return [{ action: 'community_join', method: 'POST', payload: () => ({ community_id: community }) }];
+    if (isId && leaf === 'leave') return [{ action: 'community_leave', method: 'POST', payload: () => ({ community_id: community }) }];
+    return [];
   }
-  return null;
+  if (!id || !UUID.test(id)) return [];
+  if (root === 'posts' && leaf === 'replies') return [{ action: 'reply', method: 'POST', payload: body => ({ post_id: id.toLowerCase(), body: body.body }) }];
+  if ((root === 'posts' || root === 'replies') && leaf === 'vote') {
+    return [{ action: 'vote', method: 'POST', payload: body => ({ target: root === 'posts' ? 'post' : 'reply', id: id.toLowerCase(), value: body.value === undefined ? 1 : body.value }) }];
+  }
+  return [];
+}
+
+/** The route for a method, or (without a method) the path's first route. */
+export function resolveRoute(segments: string[], method?: string): Route | null {
+  const routes = resolveRoutes(segments);
+  return (method ? routes.find(route => route.method === method) : routes[0]) ?? null;
 }
 
 export async function keyHash(key: string) {
@@ -83,9 +120,11 @@ async function readJson(request: Request): Promise<Record<string, unknown> | Res
 
 export async function handleMemberApi(request: Request, segments: string[], env: MemberApiBindings, fetcher: typeof fetch = fetch) {
   const origin = process.env.NEXT_PUBLIC_SUPABASE_URL, publishable = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
-  const route = resolveRoute(segments);
-  if (!route) return apiError('not_found', 404, 'Unknown endpoint.');
-  if (request.method !== route.method) return apiError('method_not_allowed', 405, `Use ${route.method}.`, { Allow: route.method });
+  const routes = resolveRoutes(segments);
+  if (!routes.length) return apiError('not_found', 404, 'Unknown endpoint.');
+  const route = routes.find(candidate => candidate.method === request.method);
+  const allow = routes.map(candidate => candidate.method).join(', ');
+  if (!route) return apiError('method_not_allowed', 405, `Use ${allow}.`, { Allow: allow });
   if (!origin || !publishable || !env.MEMBER_API_LIMIT || !env.SECURITY_READ_LIMIT) return apiError('unavailable', 503, 'The API is not available on this deployment.');
 
   // Per-IP limit first, counting invalid keys too. It answers 429 but never
@@ -98,7 +137,7 @@ export async function handleMemberApi(request: Request, segments: string[], env:
   const hash = await keyHash(key);
   if (!(await env.MEMBER_API_LIMIT.limit({ key: `key:${hash.slice(0, 24)}` })).success) return apiError('rate_limited', 429, messages.rate_limited, { 'Retry-After': '60' });
 
-  let payload: Record<string, unknown> = {};
+  let payload: Payload = route.query ? route.query(new URL(request.url).searchParams) : {};
   if (route.payload) {
     const body = await readJson(request);
     if (body instanceof Response) return body;
@@ -126,7 +165,13 @@ export async function handleMemberApi(request: Request, segments: string[], env:
     return apiError(code, statusFor[code], typeof outcome.message === 'string' && outcome.message ? outcome.message : messages[code], headers);
   }
   const data = { ...(outcome.result ?? {}) };
-  if (typeof data.url === 'string' && data.url.startsWith('/')) data.url = new URL(data.url, request.url).toString();
-  if (route.action === 'me' || route.action === 'vote') return apiJson({ ...data, ...(route.action === 'vote' ? { replayed: Boolean(outcome.replayed) } : {}) });
+  const absolute = (row: Record<string, unknown>) => typeof row.url === 'string' && row.url.startsWith('/') ? { ...row, url: new URL(row.url, request.url).toString() } : row;
+  Object.assign(data, absolute(data));
+  for (const list of ['communities', 'posts']) {
+    const rows = data[list];
+    if (Array.isArray(rows)) data[list] = rows.map(row => row && typeof row === 'object' ? absolute(row as Record<string, unknown>) : row);
+  }
+  if (READS.has(route.action)) return apiJson(data);
+  if (route.action === 'vote' || route.action === 'community_join' || route.action === 'community_leave') return apiJson({ ...data, replayed: Boolean(outcome.replayed) });
   return apiJson({ ...data, replayed: Boolean(outcome.replayed) }, outcome.replayed ? 200 : 201);
 }
